@@ -17,7 +17,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: { light: '/logo.svg', dark: '/logo-dark.svg', alt: 'Oxmark' },
 
     nav: [
       { text: 'Guide', link: '/guide/what-is-oxmark', activeMatch: '/guide/' },
@@ -117,7 +117,7 @@ export default defineConfig({
 
     footer: {
       message: 'Released under the Apache-2.0 License.',
-      copyright: 'Oxmark contributors',
+      copyright: 'Maintained by <a href="https://cigalis.fr">Cigalis</a>',
     },
   },
 })

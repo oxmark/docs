@@ -1,4 +1,9 @@
-# Oxmark documentation
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oxmark/docs/main/.github/assets/banner-dark.png">
+    <img alt="Oxmark documentation" src="https://raw.githubusercontent.com/oxmark/docs/main/.github/assets/banner-light.png" width="100%">
+  </picture>
+</h1>
 
 The documentation site of the Oxmark libraries: [oxmark](https://github.com/oxmark/oxmark)
 (Comark), [oxlight](https://github.com/oxmark/oxlight) (Shiki),
@@ -25,3 +30,7 @@ from the libraries' READMEs: update them here when they change there.
 ## License
 
 Apache-2.0
+
+---
+
+Oxmark is maintained by [Cigalis](https://cigalis.fr).
