@@ -30,3 +30,7 @@ from the libraries' READMEs: update them here when they change there.
 ## License
 
 Apache-2.0
+
+---
+
+Oxmark is maintained by [Cigalis](https://cigalis.fr).

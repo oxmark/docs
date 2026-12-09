@@ -117,7 +117,7 @@ export default defineConfig({
 
     footer: {
       message: 'Released under the Apache-2.0 License.',
-      copyright: 'Oxmark contributors',
+      copyright: 'Maintained by <a href="https://cigalis.fr">Cigalis</a>',
     },
   },
 })
