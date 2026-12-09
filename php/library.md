@@ -1,0 +1,126 @@
+# PHP library
+
+`oxmark/oxmark` is the Composer library for PHP. It gives a typed API over the
+native [`oxmark` extension](/php/extension), which does the rendering in Rust:
+Markdown with Comark's syntax, code highlighted like Shiki, and Mermaid
+diagrams as inline SVG, with no Node.js and no browser.
+
+## Installation
+
+Requirements: PHP 8.4 or later, on Linux or macOS.
+
+1. Install the extension with [PIE](https://github.com/php/pie). It downloads a
+   prebuilt binary that matches your PHP:
+
+   ```sh
+   pie install oxmark/oxmark-php-ext
+   php --ri oxmark
+   ```
+
+   Other platforms and Docker images: see [the extension page](/php/extension#install).
+
+2. Add the library:
+
+   ```sh
+   composer require oxmark/oxmark
+   ```
+
+## Render Markdown
+
+```php
+use Oxmark\Oxmark;
+
+$page = Oxmark::render($markdown);
+
+echo $page->html;            // the HTML, sanitized
+$page->frontmatter();        // the YAML front matter as an array
+$page->headings;             // list<Oxmark\Heading>, for a table of contents
+```
+
+`Oxmark::render()` returns an `Oxmark\RenderResult`:
+
+| Member | Type | Content |
+| --- | --- | --- |
+| `html` | `string` | The rendered HTML |
+| `frontmatterJson` | `?string` | The YAML front matter as JSON, or `null` |
+| `frontmatter()` | `array` | The front matter decoded, `[]` when there is none |
+| `headings` | `list<Heading>` | The top-level headings: `level`, `id` and plain `text` |
+
+Code blocks are highlighted with the grammars embedded in the extension (about
+250 languages) and the GitHub light and dark themes, and Mermaid fences become
+inline SVG. Rendering the same Markdown always gives the same HTML.
+
+### Build a table of contents
+
+```php
+foreach ($page->headings as $heading) {
+    if ($heading->level <= 3 && $heading->id !== null) {
+        printf(
+            '<a class="toc-%d" href="#%s">%s</a>',
+            $heading->level,
+            htmlspecialchars($heading->id),
+            htmlspecialchars($heading->text),
+        );
+    }
+}
+```
+
+## Options
+
+Build a `Renderer` once and reuse it:
+
+```php
+use Oxmark\{MermaidMode, Preset, RenderOptions, Renderer};
+
+$renderer = new Renderer(new RenderOptions(
+    preset: Preset::Gfm,
+    footnotes: true,
+    mermaid: MermaidMode::Component,
+));
+$page = $renderer->render($markdown);
+```
+
+| Option | Default |
+| --- | --- |
+| `preset`: `Preset::Comark`, `Gfm` or `CommonMark` | `Comark` |
+| `tables`, `strikethrough`, `tasklists`, `autolinks`, `headingIds`, `nestedHeadingIds`, `footnotes`, `components`, `attributes`, `frontmatter`, `alerts`, `html`: turn one syntax extension on or off | from the preset |
+| `style`: `HtmlStyle::Comark` or `CommonMark` | `Comark` |
+| `rawHtml`: `RawHtml::Escape`, `Omit` or `Allow`, when `html` is off | `Escape` |
+| `sanitize`, `tagfilter`, `unwrap` | `true` |
+| `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
+| `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
+| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
+| `highlight`: highlight code blocks | `true` |
+| `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones ([guide](/php/grammars)) | none |
+
+::: warning
+Only turn off `sanitize`, or turn on `dangerousUrls` or `RawHtml::Allow`, for
+trusted Markdown. Invalid options and invalid UTF-8 throw `ValueError`.
+:::
+
+The syntax is described in [Comark syntax](/rust/comark-syntax) and the
+sanitization rules in [Security](/rust/security): they are the same in PHP.
+
+## Styling
+
+The HTML uses the markup of Comark and Shiki, so their stylesheets apply. For
+the dual-theme code blocks, switch to the dark colors with Shiki's CSS:
+
+```css
+html.dark .shiki,
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+```
+
+## Performance
+
+On 232 real-world READMEs, the library renders GitHub Flavored Markdown 32
+times faster than league/commonmark and 5 times faster than Parsedown. See the
+[benchmarks](/guide/benchmarks#php-extension-against-php-markdown-libraries).
+
+## Source
+
+[github.com/oxmark/oxmark-php](https://github.com/oxmark/oxmark-php), published
+on Packagist as `oxmark/oxmark`.

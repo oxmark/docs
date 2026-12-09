@@ -1,0 +1,105 @@
+# oxmaid
+
+oxmaid is a Rust port of [Mermaid](https://mermaid.js.org), the text-to-diagram
+library. It turns Mermaid source into SVG without a browser, a DOM or
+JavaScript, and targets **Mermaid 12.3.0** and its default appearance: the
+`neo` look and the `redux-color` theme.
+
+```sh
+cargo add oxmaid
+```
+
+## Render a diagram
+
+```rust
+let svg = oxmaid::render(r#"
+flowchart LR
+    A[Start] --> B{Is it working?}
+    B -->|Yes| C[Ship it]
+    B -->|No| D[Debug] --> B
+"#)?;
+```
+
+| Function | Returns |
+| --- | --- |
+| `oxmaid::render(src)` | The SVG, with the default options |
+| `oxmaid::render_with(src, &RenderOptions)` | The SVG, with your options |
+| `oxmaid::parse(src)`, `oxmaid::parse_with(src, &RenderOptions)` | A typed `Diagram`, for tools that need the model |
+| `oxmaid::detect(src)` | The diagram kind, from the header |
+
+Errors carry a kind, a line and a column (`Error::kind()`, `line()`,
+`column()`, `message()`).
+
+Diagram configuration works as in Mermaid: YAML front matter and
+`%%{init}%%` directives. For example, the previous look:
+
+```
+---
+config:
+  look: classic
+---
+flowchart LR
+  A --> B
+```
+
+## Options
+
+`RenderOptions` holds:
+
+- `id_prefix`: set it when several diagrams share one HTML page, so that their
+  ids and scoped styles do not collide;
+- `max_text_size` (50,000 UTF-16 units, without front matter and comments) and
+  `max_edges` (500): like Mermaid, rendering refuses larger input with
+  `ErrorKind::LimitExceeded`. oxmaid applies the edge limit to every graph-like
+  diagram, not only flowcharts, so untrusted input cannot make layout run for
+  minutes. Raise the limits for trusted input;
+- font, spacing, padding and color overrides, which apply to classic
+  flowcharts.
+
+## Supported diagrams
+
+| Diagram | Source headers |
+| --- | --- |
+| Flowchart and swimlane | `flowchart`, `graph`, `flowchart-elk`, `swimlane-beta` |
+| Sequence and ZenUML | `sequenceDiagram`, `zenuml` |
+| Class, state, ER, requirement and use case | `classDiagram`, `stateDiagram`, `stateDiagram-v2`, `erDiagram`, `requirementDiagram`, `usecase-beta` |
+| Architecture and C4 | `architecture-beta`, `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` |
+| Agentflow, block, Git and mind map | `agentflow-beta`, `block`, `block-beta`, `gitGraph`, `mindmap` |
+| Gantt, journey, kanban, timeline and event modeling | `gantt`, `journey`, `kanban`, `timeline`, `eventmodeling` |
+| Pie, packet, quadrant, radar and XY | `pie`, `packet`, `packet-beta`, `quadrantChart`, `radar-beta`, `xychart`, `xychart-beta` |
+| Sankey, treemap, tree view and Venn | `sankey`, `sankey-beta`, `treemap`, `treemap-beta`, `treeView-beta`, `venn-beta` |
+| Cynefin, Ishikawa and Wardley map | `cynefin-beta`, `ishikawa`, `ishikawa-beta`, `wardley-beta` |
+| Railroad grammars | `railroad-beta`, `railroad-ebnf-beta`, `railroad-abnf-beta`, `railroad-peg-beta` |
+| Version display | `info` |
+
+How close each type is to Mermaid's output is measured on Mermaid's own test
+corpus: see [Conformance with Mermaid](/rust/oxmaid-conformance).
+
+## How it works
+
+- **Parsing.** Flowcharts use a hand-written parser that follows Mermaid's
+  grammar and reports precise positions. Sequence and class diagrams port
+  Mermaid's Jison lexer rule by rule, and class diagrams run Mermaid's own
+  compiled parse tables.
+- **Layout.** Mermaid 12 lays out flowcharts with ELK. oxmaid ports ELK Layered
+  phase by phase from ELK Java (cycle breaking, layering, crossing
+  minimization, Brandes-Köpf placement, orthogonal routing, compound graphs),
+  checked step by step against ELK's output, and ports dagre for the diagrams
+  that use it.
+- **Text.** Mermaid measures text in the browser. oxmaid ships the metrics of
+  the fonts Mermaid ends up measuring with (Arial, Times New Roman), kerning and
+  ink bounds included.
+- **SVG.** The renderers write the same SVG structure as Mermaid: the same
+  `foreignObject` labels, ids, classes and stylesheets.
+
+## Safe to inline
+
+oxmaid escapes text and attributes, keeps only plain inline tags (`<b>`,
+`<em>`...) in labels, turns `javascript:` links into `about:blank`, and drops
+unsafe style values. Its SVG can go straight into an HTML page built from
+untrusted Markdown.
+
+## API reference
+
+The full API is on [docs.rs/oxmaid](https://docs.rs/oxmaid). The source is on
+[GitHub](https://github.com/oxmark/oxmaid).
