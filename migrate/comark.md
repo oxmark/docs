@@ -34,7 +34,7 @@ Comark's JSON tree: walk it with `match` instead of reading arrays.
 | `comark/plugins/footnotes` | `Options { footnotes: true, .. }`, or `footnotes: true` in PHP |
 | `comark/plugins/security` | Built in and **on by default** (`HtmlOptions::sanitize`) |
 | `@comark/plugin-shiki` | The `highlight` feature with [oxlight](/rust/oxlight); built into the PHP extension and the npm package |
-| `transformers` option with `@shikijs/transformers` (code annotations) | `Highlight::transformers` ([guide](/rust/highlighting-and-mermaid#code-annotations)), or the extension's `transformers` option in PHP |
+| `transformers` option with `@shikijs/transformers` (code annotations) | `Highlight::transformers` ([guide](/rust/highlighting-and-mermaid#code-annotations)), or `RenderOptions::transformers` in PHP ([guide](/php/library#code-annotations)) |
 | Mermaid plugin | `HtmlOptions::mermaid`: `Mermaid::Component` for Comark's `<mermaid>` element, or `Mermaid::Svg` to draw the SVG on the server with [oxmaid](/rust/oxmaid) |
 | `linkify` | GFM extended autolinks (`Options::autolinks`, on by default) |
 
