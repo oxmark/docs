@@ -7,10 +7,11 @@ export default defineConfig({
   description:
     'Fast Rust ports of Comark, Shiki and Mermaid, with bindings for PHP and JavaScript.',
   lang: 'en-US',
-  base: '/docs/',
+  base: '/',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/logo.svg' }]],
+  sitemap: { hostname: 'https://oxmark.cigalis.fr' },
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
 
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },

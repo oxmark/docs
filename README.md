@@ -11,7 +11,8 @@ The documentation site of the Oxmark libraries: [oxmark](https://github.com/oxma
 [extension](https://github.com/oxmark/oxmark-php-ext) and
 [library](https://github.com/oxmark/oxmark-php).
 
-Built with [VitePress](https://vitepress.dev) and deployed to GitHub Pages by
+Published at <https://oxmark.cigalis.fr>. Built with
+[VitePress](https://vitepress.dev) and deployed to GitHub Pages by
 `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Development
