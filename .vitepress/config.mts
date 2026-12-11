@@ -5,7 +5,7 @@ const github = 'https://github.com/oxmark'
 export default defineConfig({
   title: 'Oxmark',
   description:
-    'Fast Rust ports of Comark, Shiki and Mermaid, with native bindings for PHP.',
+    'Fast Rust ports of Comark, Shiki and Mermaid, with bindings for PHP and JavaScript.',
   lang: 'en-US',
   base: '/docs/',
   cleanUrls: true,
@@ -38,6 +38,10 @@ export default defineConfig({
               { text: 'Composer library', link: '/php/library' },
               { text: 'Native extension', link: '/php/extension' },
             ],
+          },
+          {
+            text: 'JavaScript',
+            items: [{ text: 'npm package (WebAssembly)', link: '/js/' }],
           },
         ],
       },
@@ -93,6 +97,10 @@ export default defineConfig({
           { text: 'Native extension', link: '/php/extension' },
           { text: 'Custom grammars', link: '/php/grammars' },
         ],
+      },
+      {
+        text: 'JavaScript',
+        items: [{ text: 'npm package', link: '/js/' }],
       },
       {
         text: 'Migrate',

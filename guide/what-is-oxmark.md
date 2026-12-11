@@ -9,7 +9,7 @@ that project's own test suite, and built for speed.
 | --- | --- | --- | --- |
 | [oxmark](/rust/oxmark) | [Comark](https://github.com/comarkdown/comark) | Markdown with components to HTML or a typed syntax tree | [`oxmark`](https://crates.io/crates/oxmark) |
 | [oxlight](/rust/oxlight) | [Shiki](https://shiki.style) | Syntax highlighting with TextMate grammars and VS Code themes | [`oxlight`](https://crates.io/crates/oxlight) |
-| [oxmaid](/rust/oxmaid) | [Mermaid](https://mermaid.js.org) 12.3 | Text-to-diagram rendering to SVG | [`oxmaid`](https://crates.io/crates/oxmaid) |
+| [oxmaid](/rust/oxmaid) | [Mermaid](https://mermaid.js.org) 12.4 | Text-to-diagram rendering to SVG | [`oxmaid`](https://crates.io/crates/oxmaid) |
 
 The three crates work alone or together: oxmark plugs in oxlight and oxmaid
 through two optional Cargo features, and renders code blocks and Mermaid fences
@@ -22,6 +22,7 @@ repositories:
 | --- | --- | --- |
 | [`oxmark/oxmark`](/php/library) | PHP | Composer library with a typed API (`Oxmark\Oxmark`, `Renderer`, `RenderOptions`) |
 | [`oxmark/oxmark-php-ext`](/php/extension) | PHP | Native extension (`ext-oxmark`), installed with PIE |
+| [`@oxmark/oxmark`](/js/) | JavaScript, TypeScript | npm package: the three cores compiled to WebAssembly, for Node.js, Deno, Bun and browsers |
 
 ## Why a port?
 
@@ -41,8 +42,8 @@ Oxmark gives the same output from a native library:
   [benchmarks](/guide/benchmarks).
 - **Safe.** The HTML is sanitized by default, parsing is linear on hostile
   input, nesting is bounded, and the cores have no `unsafe` code.
-- **Portable.** The oxmark core and oxmaid compile to WebAssembly; the PHP
-  extension ships prebuilt binaries for Linux and macOS.
+- **Portable.** The three cores run in WebAssembly through the npm package; the
+  PHP extension ships prebuilt binaries for Linux and macOS.
 
 ## Where to go next
 

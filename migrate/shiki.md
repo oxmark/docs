@@ -63,7 +63,9 @@ let html = highlighter.code_to_html(
 
 ## Transformers
 
-The line transformers of `@shikijs/transformers` are built in:
+The line transformers of `@shikijs/transformers` are built in, and also
+available through oxmark (`Highlight::transformers`) and the PHP extension
+(`transformers` option):
 
 | Shiki | oxlight |
 | --- | --- |

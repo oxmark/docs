@@ -67,7 +67,7 @@ Comark's `Mermaid` component. In PHP, it is the default. See
 
 ## Differences
 
-oxmaid targets Mermaid **12.3.0**. Most of Mermaid's own end-to-end cases give
+oxmaid targets Mermaid **12.4.1**, including its `layered` and `grid` layouts. Most of Mermaid's own end-to-end cases give
 the same SVG byte for byte; the [conformance table](/rust/oxmaid-conformance)
 shows, per diagram type, how many still differ. Known differences:
 

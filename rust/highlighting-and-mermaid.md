@@ -5,15 +5,16 @@ off by default, so the core keeps no dependencies.
 
 ```toml
 [dependencies]
-oxmark = { version = "0.3", features = ["highlight", "mermaid"] }
+oxmark = { version = "0.4", features = ["highlight", "mermaid"] }
 ```
 
 ## Code highlighting
 
 The `highlight` feature highlights code blocks and inline code with
-[oxlight](/rust/oxlight), in the same HTML as Comark's highlight plugin: a light
-and a dark theme as `--shiki-dark` CSS variables, `line` spans, the `highlight`
-class on the lines picked with `{1,3-5}`, and inline code with a `lang`
+[oxlight](/rust/oxlight), in the same HTML as Comark 0.10's
+`@comark/plugin-shiki`: a light and a dark theme as `--shiki-dark` CSS
+variables, `line` spans that hold their line break (so `.line { display: block }`
+works), the `highlight` class on the lines picked with `{1,3-5}`, and inline code with a `lang`
 attribute (`` `let a = 1`{lang="ts"} ``).
 
 ```rust
@@ -45,8 +46,36 @@ and the attributes of `::pre` components and inline code go through the usual
 security rules. Theme colors are written as they appear in the theme files, so
 only load themes you trust.
 
-Not ported: Shiki transformers in this integration, and the `ts-type` and
-`vue-html` inline grammar contexts.
+### Code annotations
+
+`Highlight::transformers` applies the line transformers of
+`@shikijs/transformers` to code blocks, like Comark's `transformers` option.
+They are off by default, as in Comark:
+
+```rust
+use oxmark::oxlight::Transformer;
+
+let highlight = oxmark::Highlight::new(&highlighter)
+    .themes("github-light", "github-dark")
+    .transformers(&[
+        Transformer::NotationDiff,       // // [!code ++], // [!code --]
+        Transformer::NotationHighlight,  // // [!code highlight], // [!code hl:3]
+        Transformer::NotationFocus,      // // [!code focus]
+        Transformer::NotationErrorLevel, // // [!code error], warning, info
+    ]);
+```
+
+The notation comments are removed, a line holding only a notation is dropped,
+and Shiki's classes go on the lines (`diff add`, `highlighted`, `focused`,
+`error`...) and on the `<pre>` (`has-diff`, `has-focused`...). Style them as the
+[Shiki documentation](https://shiki.style/packages/transformers) shows.
+`Transformer::MetaHighlight` reads the rest of the info string (`data-meta`);
+Comark's own `{1,3-5}` keeps working on top of the transformers. Inline code is
+not transformed, as in Comark.
+
+Not ported: custom transformers, the other transformers of
+`@shikijs/transformers`, and the `ts-type` and `vue-html` inline grammar
+contexts.
 
 ## Mermaid diagrams
 

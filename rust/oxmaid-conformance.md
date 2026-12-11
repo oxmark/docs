@@ -1,8 +1,8 @@
 # Conformance with Mermaid
 
-oxmaid's goal is to write **the same SVG as Mermaid 12.3, byte for byte**. Each
-diagram type is checked against the SVGs that Mermaid 12.3 renders in Chromium
-for its own end-to-end test corpus: 2,077 diagram sources.
+oxmaid's goal is to write **the same SVG as Mermaid 12.4.1, byte for byte**. Each
+diagram type is checked against the SVGs that Mermaid 12.4.1 renders in Chromium
+for its own end-to-end test corpus: 2,467 diagram sources.
 
 ## How cases are counted
 
@@ -22,27 +22,28 @@ for its own end-to-end test corpus: 2,077 diagram sources.
 | architecture | 20 | 10 | 0 | 0 | 10 |
 | block | 58 | 41 | 6 | 0 | 11 |
 | c4 | 32 | 32 | 0 | 0 | 0 |
-| class | 227 | 0 | 188 | 39 | 0 |
+| class | 229 | 0 | 190 | 39 | 0 |
 | cynefin | 12 | 12 | 0 | 0 | 0 |
-| er | 206 | 80 | 77 | 49 | 0 |
+| er | 208 | 81 | 78 | 49 | 0 |
 | event modeling | 6 | 6 | 0 | 0 | 0 |
-| flowchart | 400 | 241 | 32 | 127 | 0 |
+| flowchart | 745 | 445 | 101 | 199 | 0 |
 | gantt | 52 | 2 | 0 | 0 | 50 |
 | gitgraph | 135 | 72 | 0 | 1 | 62 |
+| grid | 37 | 33 | 3 | 1 | 0 |
 | info | 2 | 2 | 0 | 0 | 0 |
 | ishikawa | 13 | 12 | 0 | 1 | 0 |
 | journey | 18 | 18 | 0 | 0 | 0 |
 | kanban | 11 | 11 | 0 | 0 | 0 |
-| mindmap | 33 | 32 | 0 | 1 | 0 |
+| mindmap | 34 | 33 | 0 | 1 | 0 |
 | packet | 6 | 6 | 0 | 0 | 0 |
 | pie | 24 | 24 | 0 | 0 | 0 |
 | quadrant chart | 14 | 14 | 0 | 0 | 0 |
 | radar | 6 | 6 | 0 | 0 | 0 |
 | railroad | 9 | 9 | 0 | 0 | 0 |
-| requirement | 170 | 0 | 149 | 21 | 0 |
+| requirement | 171 | 0 | 150 | 21 | 0 |
 | sankey | 18 | 18 | 0 | 0 | 0 |
 | sequence | 193 | 190 | 0 | 3 | 0 |
-| state | 145 | 89 | 23 | 4 | 29 |
+| state | 147 | 90 | 24 | 4 | 29 |
 | swimlane | 50 | 19 | 0 | 31 | 0 |
 | timeline | 30 | 30 | 0 | 0 | 0 |
 | tree view | 15 | 15 | 0 | 0 | 0 |
@@ -51,7 +52,7 @@ for its own end-to-end test corpus: 2,077 diagram sources.
 | venn | 21 | 14 | 0 | 7 | 0 |
 | wardley | 10 | 10 | 0 | 0 | 0 |
 | xychart | 48 | 47 | 0 | 1 | 0 |
-| **total** | **2077** | **1119** | **485** | **311** | **162** |
+| **total** | **2467** | **1359** | **562** | **384** | **162** |
 
 The flowchart, sequence and class parsers are also checked against Mermaid's
 parse results (440, 270 and 416 cases).

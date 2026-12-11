@@ -92,6 +92,23 @@ The notation comments are removed from the output, and a line holding only a
 notation is dropped. Style the classes (`.line.diff.add`,
 `.has-focused .line:not(.focused)`...) as the Shiki documentation shows.
 
+`Transformer::name` and `FromStr` use the names of `@shikijs/transformers`
+(`notation-diff`, `notation-highlight`, `notation-focus`,
+`notation-error-level`, `meta-highlight`), for bindings that take them as
+strings.
+
+## Your own markup
+
+`code_to_lines` returns what `code_to_html` renders, before rendering (Shiki's
+`codeToHast`): the `<pre>` classes, then each remaining line with its classes
+and tokens.
+
+```rust
+let code = highlighter.code_to_lines("const a = 1 // [!code ++]", &options)?;
+assert_eq!(code.class, "shiki github-dark has-diff");
+assert_eq!(code.lines[0].class, "line diff add");
+```
+
 ## Compatibility
 
 The test suite compares oxlight's HTML with Shiki 4.6's for 10 samples, 9
