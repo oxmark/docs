@@ -97,6 +97,7 @@ $page = $renderer->render($markdown);
 | `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
 | `highlight`: highlight code blocks | `true` |
 | `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones ([guide](/php/grammars)) | none |
+| `transformers`: list of `Transformer` cases for [code annotations](#code-annotations) | `[]` |
 
 ::: warning
 Only turn off `sanitize`, or turn on `dangerousUrls` or `RawHtml::Allow`, for
@@ -105,6 +106,43 @@ trusted Markdown. Invalid options and invalid UTF-8 throw `ValueError`.
 
 The syntax is described in [Comark syntax](/rust/comark-syntax) and the
 sanitization rules in [Security](/rust/security): they are the same in PHP.
+
+## Code annotations
+
+Shiki's notation comments annotate lines of highlighted code blocks, as with
+`@shikijs/transformers` in Comark. They are off by default, as in Comark
+(library 0.4.0 and later, with `ext-oxmark` 0.4.0):
+
+```php
+use Oxmark\{RenderOptions, Renderer, Transformer};
+
+$renderer = new Renderer(new RenderOptions(transformers: Transformer::notations()));
+```
+
+````md
+```ts
+const a = 1 // [!code --]
+const a = 2 // [!code ++]
+console.log(a) // [!code focus]
+```
+````
+
+`Transformer::notations()` enables the four comment notations; pick cases to
+enable fewer:
+
+| Case | Comment | Line classes |
+| --- | --- | --- |
+| `Transformer::NotationDiff` | `// [!code ++]`, `// [!code --]` | `diff add`, `diff remove` |
+| `Transformer::NotationHighlight` | `// [!code highlight]`, `// [!code hl:3]` | `highlighted` |
+| `Transformer::NotationFocus` | `// [!code focus]` | `focused` |
+| `Transformer::NotationErrorLevel` | `// [!code error]`, `warning`, `info` | `highlighted error`... |
+| `Transformer::MetaHighlight` | `{1,3-5}` in the rest of the info string, such as `lines={1,3}` | `highlighted` |
+
+The comments are removed, a line holding only a comment is dropped, and the
+`<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these
+classes as the [Shiki documentation](https://shiki.style/packages/transformers)
+shows. Comark's own `{1,3}` after the language highlights lines without any
+transformer. Inline code is not annotated.
 
 ## Styling
 
