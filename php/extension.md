@@ -18,6 +18,13 @@ Each release ships prebuilt binaries for PHP 8.4 and 8.5, NTS and ZTS, on Linux
 x86_64 and arm64 (glibc and musl) and macOS arm64. PIE downloads the one that
 matches your PHP, so no toolchain is needed.
 
+::: info
+Releases before 0.4.0 named their binaries after the bare version
+(`php_oxmark-0.3.0_…`) while PIE looks for the tag (`php_oxmark-v0.3.0_…`), so
+PIE built them from source. From 0.4.0 on, the binaries are named
+`php_oxmark-vX.Y.Z_…` and PIE downloads them.
+:::
+
 On other platforms, PIE builds from source for PHP 8.4, 8.5 and 8.6 on Linux
 and macOS. Install Rust and Cargo, a C toolchain, libclang, and the PHP build
 tools for your target PHP: `phpize`, `php-config`, Autoconf, Make and libtool.
@@ -69,8 +76,32 @@ $data = $page['frontmatter'] === null ? [] : json_decode($page['frontmatter'], t
 | `id_prefix` | 1 to 64 ASCII letters, digits, `-` or `_` | derived from the Markdown |
 | `highlight` | `bool` | `true` |
 | `catalog`, `load_grammar`, `auto_detect` | [Custom grammars](/php/grammars) | none |
+| `transformers` | `list<string>`: [code annotations](#code-annotations) to apply, by their `@shikijs/transformers` name | `[]` |
 
 Unknown options and wrong types throw `ValueError`.
+
+### Code annotations
+
+Shiki's notation comments mark lines of highlighted code blocks, as in Comark
+with `@shikijs/transformers`. They are off by default, as in Comark: list the
+transformers to apply (extension 0.4.0 and later).
+
+```php
+$html = oxmark_render($markdown, ['transformers' => [
+    'notation-diff',        // // [!code ++] and // [!code --]
+    'notation-highlight',   // // [!code highlight], // [!code hl:3]
+    'notation-focus',       // // [!code focus]
+    'notation-error-level', // // [!code error], warning, info
+]])['html'];
+```
+
+The comments are removed and the lines get Shiki's classes (`line diff add`,
+`line highlighted`, `line focused`, `line highlighted error`...), and the
+`<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style them as the
+[Shiki documentation](https://shiki.style/packages/transformers) shows.
+`meta-highlight` highlights the lines listed in the rest of the fence's info
+string, such as `lines={1,3}`; Comark's own `{1,3}` after the language works
+without it. Inline code is not transformed.
 
 ### `oxmark_to_html()`
 

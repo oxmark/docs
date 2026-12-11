@@ -2,7 +2,7 @@
 
 oxmaid is a Rust port of [Mermaid](https://mermaid.js.org), the text-to-diagram
 library. It turns Mermaid source into SVG without a browser, a DOM or
-JavaScript, and targets **Mermaid 12.3.0** and its default appearance: the
+JavaScript, and targets **Mermaid 12.4.1** and its default appearance: the
 `neo` look and the `redux-color` theme.
 
 ```sh
@@ -41,6 +41,31 @@ config:
 flowchart LR
   A --> B
 ```
+
+## Layouts
+
+Like Mermaid 12.4, oxmaid lays out diagrams with ELK Layered by default for
+flowcharts, and supports the two layouts that Mermaid 12.4 added, picked with
+`layout` in the diagram's configuration:
+
+```
+---
+config:
+  layout: grid
+---
+flowchart LR
+  A --> B --> C
+```
+
+| Layout | Diagrams |
+| --- | --- |
+| `layered` | Flowcharts, class, state and requirement diagrams |
+| `grid` | Flowcharts (rows, columns and alignment on nodes and subgraphs), agentflow and ER diagrams |
+
+Both are ported from Mermaid 12.4.1 and checked number for number against it:
+the `layered` engine on the 347 layout calls of Mermaid's end-to-end corpus and
+5,000 random graphs, and the `grid` edge router by replaying the routing calls
+recorded from Mermaid's grid corpus.
 
 ## Options
 

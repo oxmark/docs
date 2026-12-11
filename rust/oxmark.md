@@ -109,8 +109,9 @@ The document also gives the data a page needs around the HTML:
 ## WebAssembly
 
 The core and the `mermaid` feature compile for `wasm32-unknown-unknown` and
-`wasm32-wasip1`. The `highlight` feature does not yet, because Oniguruma is a C
-library.
+`wasm32-wasip1`. The `highlight` feature needs Oniguruma, a C library: the
+[npm package](/js/) builds it for `wasm32-unknown-unknown` with the few C
+library functions it needs, and ships all three cores in one module.
 
 ## API reference
 

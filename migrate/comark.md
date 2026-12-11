@@ -2,7 +2,9 @@
 
 oxmark parses the same syntax as [Comark](https://github.com/comarkdown/comark)
 and writes the same HTML. Moving a renderer from Node.js to Rust or PHP is
-mostly a matter of replacing function calls. Styles, components written for
+mostly a matter of replacing function calls. To stay in JavaScript, the
+[npm package](/js/) runs the same engine in WebAssembly, 10 times faster than
+Comark: `toHtml(md)` replaces `await renderHtml(md)`. Styles, components written for
 Comark's output, and existing content keep working.
 
 ## Function calls
@@ -26,7 +28,8 @@ Comark's JSON tree: walk it with `match` instead of reading arrays.
 | Components, attributes, frontmatter, alerts, task lists, headings | Built in, on by default (`Options::default()`) |
 | `comark/plugins/footnotes` | `Options { footnotes: true, .. }`, or `footnotes: true` in PHP |
 | `comark/plugins/security` | Built in and **on by default** (`HtmlOptions::sanitize`) |
-| `@comark/plugin-shiki` | The `highlight` feature with [oxlight](/rust/oxlight); built into the PHP extension |
+| `@comark/plugin-shiki` | The `highlight` feature with [oxlight](/rust/oxlight); built into the PHP extension and the npm package |
+| `transformers` option with `@shikijs/transformers` (code annotations) | `Highlight::transformers` ([guide](/rust/highlighting-and-mermaid#code-annotations)), or the extension's `transformers` option in PHP |
 | Mermaid plugin | `HtmlOptions::mermaid`: `Mermaid::Component` for Comark's `<mermaid>` element, or `Mermaid::Svg` to draw the SVG on the server with [oxmaid](/rust/oxmaid) |
 | `linkify` | GFM extended autolinks (`Options::autolinks`, on by default) |
 

@@ -71,3 +71,25 @@ $page->headings;             // list<Oxmark\Heading>, for a table of contents
 ```
 
 See the [PHP library guide](/php/library) for options.
+
+## JavaScript and TypeScript
+
+The npm package compiles the three cores to WebAssembly:
+
+```sh
+npm install @oxmark/oxmark
+```
+
+```ts
+import { render, toHtml } from "@oxmark/oxmark";
+
+toHtml("# Hello *world*");
+// <h1 id="hello-world">Hello <em>world</em></h1>
+
+const page = render(markdown, { footnotes: true });
+page.html;        // string
+page.frontmatter; // the YAML front matter as an object, or null
+page.headings;    // [{ level: 1, id: "hello-world", text: "Hello world" }, ...]
+```
+
+In browsers, call `init()` once first. See the [JavaScript guide](/js/).

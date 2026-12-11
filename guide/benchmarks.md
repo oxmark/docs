@@ -57,6 +57,23 @@ mermaid-cli adds on top.
 
 [Method and commands](https://github.com/oxmark/oxmaid/blob/main/docs/performance.md#comparison-with-mermaid)
 
+## npm package against Comark
+
+`@oxmark/oxmark` runs the same engine in WebAssembly. Node.js 22, median of the
+runs.
+
+| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
+| --- | ---: | ---: | ---: |
+| READMEs, 527 KB | 18.9 ms | 14.3 ms | 198 ms |
+| Short document (114 bytes) ×1000 | 12.0 ms | 11.3 ms | 84 ms |
+
+That is 10 times faster than Comark with the same defaults. Highlighting is
+slower than Shiki's for now in WebAssembly: 290 KB of TypeScript in fences takes
+565 ms, against 375 ms for `@comark/plugin-shiki`, because Oniguruma runs
+without the computed gotos it uses natively.
+
+[Method and commands](https://github.com/oxmark/oxmark-js#performance)
+
 ## PHP extension against PHP Markdown libraries
 
 PHP 8.3 with OPcache and the tracing JIT on for every engine, median of the
