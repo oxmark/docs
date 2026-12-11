@@ -12,8 +12,13 @@
   --vp-c-text-2: #475569;
 
   --vp-home-hero-name-color: #c2410c;
-  --vp-home-hero-image-background-image: linear-gradient(-45deg, #ff8a4c 50%, #fdba74 50%);
-  --vp-home-hero-image-filter: blur(64px);
+  --oxmark-hero-glow: radial-gradient(
+    closest-side,
+    rgba(255, 138, 76, 0.75),
+    rgba(253, 186, 116, 0.45) 45%,
+    rgba(253, 186, 116, 0.18) 72%,
+    rgba(253, 186, 116, 0) 100%
+  );
 }
 
 .dark {
@@ -35,5 +40,37 @@
   --vp-button-brand-active-bg: #7c2d12;
 
   --vp-home-hero-name-color: #ff8a4c;
-  --vp-home-hero-image-background-image: linear-gradient(-45deg, #c2410c 50%, #7c2d12 50%);
+  --oxmark-hero-glow: radial-gradient(
+    closest-side,
+    rgba(194, 65, 12, 0.6),
+    rgba(124, 45, 18, 0.35) 45%,
+    rgba(124, 45, 18, 0.12) 72%,
+    rgba(124, 45, 18, 0) 100%
+  );
+}
+
+/*
+ * Hero glow behind the logo. VitePress draws it with a blurred circle, which
+ * Safari clips to a small halo; a radial gradient without filter renders the
+ * same in every browser, and can be larger than the logo.
+ */
+.VPHero .image-bg {
+  width: 320px;
+  height: 320px;
+  background: var(--oxmark-hero-glow);
+  filter: none;
+}
+
+@media (min-width: 640px) {
+  .VPHero .image-bg {
+    width: 480px;
+    height: 480px;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHero .image-bg {
+    width: 600px;
+    height: 600px;
+  }
 }
