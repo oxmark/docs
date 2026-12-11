@@ -1,3 +1,8 @@
+---
+title: "Custom grammars for the PHP extension"
+description: "Use your own TextMate grammars with the oxmark PHP extension: grammar catalog, lazy loader and auto-detection of unlabeled code fences."
+---
+
 # Custom grammars
 
 The extension embeds Shiki's grammars, which is enough for most sites. To use

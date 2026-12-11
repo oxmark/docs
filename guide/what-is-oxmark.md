@@ -1,3 +1,8 @@
+---
+title: "What is Oxmark? Rust ports of Comark, Shiki and Mermaid"
+description: "Oxmark is a family of Rust libraries that render Markdown, highlight code and draw Mermaid diagrams with the same HTML and SVG as Comark, Shiki and Mermaid."
+---
+
 # What is Oxmark?
 
 Oxmark is a family of Rust libraries that turn Markdown into HTML pages, with

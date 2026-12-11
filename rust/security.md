@@ -1,3 +1,8 @@
+---
+title: "Security: safe Markdown to HTML for untrusted input"
+description: "How oxmark sanitizes Markdown and raw HTML by default: dangerous URLs, event handlers, script tags, attribute injection and denial of service."
+---
+
 # Security
 
 The default `HtmlOptions` are meant for untrusted input: comments, user

@@ -1,10 +1,13 @@
 ---
 layout: home
+title: "Oxmark: fast Rust Markdown, Shiki highlighting and Mermaid diagrams"
+titleTemplate: false
+description: "Oxmark renders Comark Markdown, highlights code like Shiki and draws Mermaid diagrams to SVG, in Rust, PHP and JavaScript, with the same output and many times faster."
 
 hero:
   name: Oxmark
   text: Markdown, highlighting and diagrams, in Rust
-  tagline: Fast ports of Comark, Shiki and Mermaid that produce the same HTML and SVG as the originals, with a native extension for PHP.
+  tagline: Fast ports of Comark, Shiki and Mermaid that produce the same HTML and SVG as the originals, for Rust, PHP and JavaScript.
   image:
     light: /logo.svg
     dark: /logo-dark.svg

@@ -1,3 +1,8 @@
+---
+title: "Comark syntax: Markdown components, attributes and slots"
+description: "Comark extends Markdown with block and inline components, props, slots, spans and attributes. Examples with the HTML oxmark renders for each."
+---
+
 # Comark syntax
 
 Comark extends CommonMark and GFM with components, attributes and frontmatter,

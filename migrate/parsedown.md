@@ -1,3 +1,8 @@
+---
+title: "Migrate from Parsedown to Oxmark"
+description: "Replace Parsedown with a CommonMark and GFM compliant PHP Markdown renderer that is 5 times faster, safe by default, with highlighting and Mermaid diagrams."
+---
+
 # Migrate from Parsedown
 
 [Parsedown](https://parsedown.org) is fast for a pure-PHP parser, but it

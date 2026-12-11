@@ -1,3 +1,8 @@
+---
+title: "oxlight grammars and themes"
+description: "Load Shiki's TextMate grammars and VS Code themes into oxlight as JSON, or embed every Shiki grammar in your Rust binary with the bundled-grammars feature."
+---
+
 # Grammars and themes
 
 oxlight does not choose your languages and themes: you load them as JSON, in the

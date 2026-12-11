@@ -1,17 +1,87 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 
 const github = 'https://github.com/oxmark'
+const hostname = 'https://oxmark.cigalis.fr'
+const siteDescription =
+  'Fast Rust ports of Comark, Shiki and Mermaid: Markdown to HTML, syntax highlighting and diagrams to SVG, for Rust, PHP and JavaScript.'
+const ogImage = `${hostname}/og-image.png`
+
+/** The canonical URL of a page, from its source path (`rust/oxmark.md`). */
+function pageUrl(relativePath: string): string {
+  const path = relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+  return `${hostname}/${path}`
+}
+
+/** Schema.org data: the site, and the projects it documents. */
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${hostname}/#website`,
+      name: 'Oxmark',
+      url: `${hostname}/`,
+      description: siteDescription,
+      inLanguage: 'en',
+      publisher: { '@type': 'Organization', name: 'Cigalis', url: 'https://cigalis.fr' },
+    },
+    ...[
+      ['oxmark', 'oxmark', 'Rust Markdown parser and HTML renderer for Comark, CommonMark and GFM.', 'Rust'],
+      ['oxlight', 'oxlight', 'Rust port of Shiki: syntax highlighting with TextMate grammars and VS Code themes.', 'Rust'],
+      ['oxmaid', 'oxmaid', 'Rust port of Mermaid: text-to-diagram rendering to SVG without a browser.', 'Rust'],
+      ['oxmark-php-ext', 'ext-oxmark', 'Native PHP extension for Markdown, syntax highlighting and Mermaid SVG.', 'PHP'],
+      ['oxmark-php', 'oxmark/oxmark', 'PHP Markdown library with Shiki highlighting and Mermaid diagrams.', 'PHP'],
+      ['oxmark-js', '@oxmark/oxmark', 'Comark Markdown to HTML for JavaScript and TypeScript, in WebAssembly.', 'JavaScript'],
+    ].map(([repo, name, description, language]) => ({
+      '@type': 'SoftwareSourceCode',
+      name,
+      description,
+      codeRepository: `${github}/${repo}`,
+      programmingLanguage: language,
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      isPartOf: { '@id': `${hostname}/#website` },
+    })),
+  ],
+}
 
 export default defineConfig({
   title: 'Oxmark',
-  description:
-    'Fast Rust ports of Comark, Shiki and Mermaid, with bindings for PHP and JavaScript.',
+  description: siteDescription,
   lang: 'en-US',
   base: '/',
   cleanUrls: true,
+  srcExclude: ['README.md'],
   lastUpdated: true,
   sitemap: { hostname: 'https://oxmark.cigalis.fr' },
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['meta', { name: 'theme-color', content: '#c2410c' }],
+    ['meta', { property: 'og:site_name', content: 'Oxmark' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:locale', content: 'en_US' }],
+    ['meta', { property: 'og:image', content: ogImage }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Oxmark: fast Rust ports of Comark, Shiki and Mermaid' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: ogImage }],
+    ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
+  ],
+
+  // Per-page canonical URL, Open Graph and Twitter tags.
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound) return [['meta', { name: 'robots', content: 'noindex' }]]
+    const url = pageUrl(pageData.relativePath)
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ]
+    return head
+  },
 
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },
