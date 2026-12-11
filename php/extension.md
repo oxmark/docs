@@ -1,3 +1,8 @@
+---
+title: "PHP Markdown extension (ext-oxmark)"
+description: "Install the oxmark PHP extension with PIE and render Markdown, highlighted code and Mermaid diagrams natively from PHP 8.4 and later."
+---
+
 # Native extension
 
 `oxmark/oxmark-php-ext` is the PHP extension (`ext-oxmark`) behind the

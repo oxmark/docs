@@ -1,3 +1,8 @@
+---
+title: "oxmark: a fast Rust Markdown parser for Comark"
+description: "oxmark is a CommonMark and GFM compliant Rust Markdown parser and HTML renderer with Comark components, a typed syntax tree and safe defaults."
+---
+
 # oxmark
 
 oxmark is a Rust implementation of [Comark](https://github.com/comarkdown/comark),

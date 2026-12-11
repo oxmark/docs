@@ -1,3 +1,8 @@
+---
+title: "Benchmarks: Oxmark vs Comark, Shiki, Mermaid and league/commonmark"
+description: "Oxmark renders Markdown 18 to 21 times faster than Comark, highlights code up to 4 times faster than Shiki, and draws diagrams 40 to 66 times faster than Mermaid."
+---
+
 # Benchmarks
 
 Every number below compares Oxmark with the library it replaces, on the same

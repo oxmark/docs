@@ -1,3 +1,8 @@
+---
+title: "JavaScript and TypeScript: Markdown in WebAssembly"
+description: "@oxmark/oxmark renders Comark Markdown in Node.js, Deno, Bun and browsers with WebAssembly, with Shiki-compatible highlighting and Mermaid SVG."
+---
+
 # JavaScript and TypeScript
 
 `@oxmark/oxmark` brings Oxmark to JavaScript. It compiles the three Rust cores,

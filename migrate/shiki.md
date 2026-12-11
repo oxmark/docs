@@ -1,3 +1,8 @@
+---
+title: "Migrate from Shiki to oxlight"
+description: "Highlight code in Rust with the same TextMate grammars, VS Code themes and HTML as Shiki, 2.3 to 4.1 times faster: function, option and transformer mapping."
+---
+
 # Migrate from Shiki
 
 oxlight reads the same grammars and themes as [Shiki](https://shiki.style) and

@@ -1,3 +1,8 @@
+---
+title: "Streaming Markdown for AI chat output"
+description: "Render Markdown incrementally as an AI model streams it, with temporary closing of unfinished markup, using oxmark's StreamParser."
+---
+
 # Streaming AI output
 
 Chat interfaces show Markdown while a model is still writing it. Rendering the

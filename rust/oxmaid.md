@@ -1,3 +1,8 @@
+---
+title: "oxmaid: Mermaid diagrams to SVG in Rust"
+description: "oxmaid is a Rust port of Mermaid 12.4 that renders flowcharts, sequence, class, state, ER, Gantt and 30 other diagram types to SVG without a browser."
+---
+
 # oxmaid
 
 oxmaid is a Rust port of [Mermaid](https://mermaid.js.org), the text-to-diagram

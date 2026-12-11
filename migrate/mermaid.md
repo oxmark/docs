@@ -1,3 +1,8 @@
+---
+title: "Migrate from Mermaid and mermaid-cli to oxmaid"
+description: "Render Mermaid diagrams to SVG on the server without a browser or mermaid-cli: oxmaid writes the same SVG as Mermaid 12.4, 40 to 66 times faster."
+---
+
 # Migrate from Mermaid
 
 Mermaid draws diagrams in the browser: it needs a DOM to measure text. To get

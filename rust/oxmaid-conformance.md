@@ -1,3 +1,8 @@
+---
+title: "oxmaid conformance with Mermaid 12.4"
+description: "How close oxmaid's SVG is to Mermaid 12.4.1, diagram type by diagram type, measured byte for byte on Mermaid's own end-to-end test corpus."
+---
+
 # Conformance with Mermaid
 
 oxmaid's goal is to write **the same SVG as Mermaid 12.4.1, byte for byte**. Each

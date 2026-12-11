@@ -1,3 +1,8 @@
+---
+title: "oxlight: Shiki syntax highlighting in Rust"
+description: "oxlight is a Rust port of Shiki: TextMate grammars, VS Code themes, the same HTML byte for byte, dual themes and line transformers, up to 4 times faster."
+---
+
 # oxlight
 
 oxlight is a Rust port of [Shiki](https://shiki.style): syntax highlighting with

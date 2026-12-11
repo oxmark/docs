@@ -1,3 +1,8 @@
+---
+title: "Migrate from league/commonmark to Oxmark"
+description: "Replace league/commonmark with a native PHP extension that renders CommonMark and GFM 32 times faster, with code highlighting and Mermaid diagrams built in."
+---
+
 # Migrate from league/commonmark
 
 [league/commonmark](https://commonmark.thephpleague.com) is the reference

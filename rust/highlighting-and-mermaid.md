@@ -1,3 +1,8 @@
+---
+title: "Code highlighting and Mermaid diagrams in oxmark"
+description: "Highlight code blocks with oxlight and render Mermaid fences to inline SVG with oxmaid, in the markup of Comark's plugins, with Shiki code annotations."
+---
+
 # Highlighting and Mermaid
 
 Two optional Cargo features plug the other Oxmark crates into oxmark. Both are

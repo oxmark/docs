@@ -1,3 +1,8 @@
+---
+title: "PHP Markdown library (oxmark/oxmark)"
+description: "A fast PHP Markdown library with Shiki syntax highlighting and Mermaid diagrams, powered by a native extension: install with Composer, render, configure."
+---
+
 # PHP library
 
 `oxmark/oxmark` is the Composer library for PHP. It gives a typed API over the

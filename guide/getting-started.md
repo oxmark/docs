@@ -1,3 +1,8 @@
+---
+title: "Getting started"
+description: "Install Oxmark for Rust, PHP or JavaScript and render your first Markdown page with highlighted code and Mermaid diagrams in a few lines."
+---
+
 # Getting started
 
 ## Rust
