@@ -1,13 +1,13 @@
 ---
 title: "Migrate from league/commonmark to Oxmark"
-description: "Replace league/commonmark with a native PHP extension that renders CommonMark and GFM 32 times faster, with code highlighting and Mermaid diagrams built in."
+description: "Replace league/commonmark with a native PHP extension that renders CommonMark and GFM 29 times faster, with code highlighting and Mermaid diagrams built in."
 ---
 
 # Migrate from league/commonmark
 
 [league/commonmark](https://commonmark.thephpleague.com) is the reference
 Markdown parser for PHP. The [Oxmark library](/php/library) renders the same
-CommonMark and GFM, 32 times faster on real READMEs, and highlights code and
+CommonMark and GFM, 29 times faster on real READMEs, and highlights code and
 draws Mermaid diagrams on top.
 
 ## Install
@@ -86,9 +86,9 @@ equivalent. Post-process the HTML, or open an issue on
 
 ## What you gain
 
-| 232 READMEs, 964 KB | Time |
+| 214 READMEs, 899 KB | Time |
 | --- | ---: |
-| Oxmark, GFM | 7.8 ms |
-| league/commonmark 2.10, GFM | 250 ms |
+| Oxmark, GFM | 9.7 ms |
+| league/commonmark 2.10, GFM | 285 ms |
 
 See the [benchmarks](/guide/benchmarks#php-extension-against-php-markdown-libraries).

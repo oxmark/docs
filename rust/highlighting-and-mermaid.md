@@ -115,6 +115,6 @@ the usual security rules.
 
 ## Performance
 
-On a Markdown file with 220 KB of Rust code, highlighted in a light and a dark
-theme, oxmark with oxlight takes 116 ms, against 234 ms for Comark with
+On a Markdown file with 228 KB of Rust code, highlighted in a light and a dark
+theme, oxmark with oxlight 0.2 takes 50 ms, against 325 ms for Comark with
 `@comark/plugin-shiki`. See the [benchmarks](/guide/benchmarks).
