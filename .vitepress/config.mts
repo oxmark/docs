@@ -1,4 +1,5 @@
 import { defineConfig, type HeadConfig } from 'vitepress'
+import llmstxt from 'vitepress-plugin-llms'
 
 const github = 'https://github.com/oxmark'
 const hostname = 'https://oxmark.cigalis.fr'
@@ -81,6 +82,21 @@ export default defineConfig({
       ['meta', { name: 'twitter:description', content: description }],
     ]
     return head
+  },
+
+  // llms.txt, llms-full.txt and a Markdown copy of every page, for LLMs.
+  vite: {
+    plugins: [
+      llmstxt({
+        domain: hostname,
+        // Hidden text on the home page can read as cloaking to search engines.
+        injectLLMHint: false,
+        title: 'Oxmark',
+        description: siteDescription,
+        details:
+          'Oxmark is a family of Rust libraries: oxmark (Comark, CommonMark and GFM Markdown to HTML), oxlight (Shiki syntax highlighting) and oxmaid (Mermaid diagrams to SVG). They ship as Rust crates, a native PHP extension, a Composer library and an npm package in WebAssembly. API reference lives on docs.rs.',
+      }),
+    ],
   },
 
   markdown: {
