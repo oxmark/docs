@@ -1,98 +1,117 @@
 ---
 title: "Benchmarks: Oxmark vs Comark, Shiki, Mermaid and league/commonmark"
-description: "Oxmark renders Markdown 18 to 21 times faster than Comark, highlights code up to 4 times faster than Shiki, and draws diagrams 40 to 66 times faster than Mermaid."
+description: "Oxmark renders Markdown 15 to 22 times faster than Comark, highlights code 5 to 13 times faster than Shiki, and draws diagrams 30 to 73 times faster than Mermaid."
 ---
 
 # Benchmarks
 
 Every number below compares Oxmark with the library it replaces, on the same
-input, with the same output, on the same machine (a 4 vCPU cloud container).
-The repositories hold the scripts to rerun each table.
+input, on the same machine (a 4 vCPU cloud container). Each table names the
+versions it measured and the day: shared cloud hosts vary from one day to the
+next, so compare the columns of a table, not tables of different days. The
+repositories hold the scripts to rerun each table.
 
 ## oxmark against Comark
 
-Default options on both sides: Comark 0.10 (`@comark/html`) on Node 22.
+Default options on both sides: oxmark 0.4 with oxlight 0.2 against Comark
+0.10 (`@comark/html`, `@comark/plugin-shiki`) on Node 22, median of three
+alternated sessions, 2026-12-12.
 
 | Input | oxmark | Comark 0.10 | Speedup |
 | --- | ---: | ---: | ---: |
-| 232 real-world READMEs, 964 KB | 8.4 ms | 151 ms | **18×** |
-| Short document (143 bytes), rendered 1,000 times | 2.1 ms | 45 ms | **21×** |
-| Markdown with 220 KB of Rust code, highlighted in light and dark themes | 116 ms (oxlight) | 234 ms (`@comark/plugin-shiki`) | **2.0×** |
+| 214 real-world READMEs, 899 KB | 10.7 ms | 164 ms | **15×** |
+| Short document (143 bytes), rendered 1,000 times | 3.0 ms | 66 ms | **22×** |
+| Markdown with 228 KB of Rust code, highlighted in light and dark themes | 50 ms (oxlight 0.2) | 325 ms (`@comark/plugin-shiki`) | **6.5×** |
+
+oxlight 0.2.0 makes the highlighted document 3.2 times faster than oxlight
+0.1.3 (144 ms). oxmark 0.4.0 on crates.io still depends on oxlight 0.1: the
+gain reaches it with the oxmark release that moves to oxlight 0.2.
 
 Among Rust engines, on 835 KB of READMEs, `Options::gfm()` renders at about
 148 MB/s, against 234 MB/s for pulldown-cmark and 105 MB/s for comrak
 (measured before the 2026-12-08 optimizations). pulldown-cmark does less work:
 it emits events and has no syntax tree, components or sanitizer.
 
-[Method and commands](https://github.com/oxmark/oxmark/blob/main/docs/performance.md#whole-stack-comparison-2026-12-08)
+[Method and commands](https://github.com/oxmark/oxmark/blob/main/docs/performance.md#whole-stack-comparison-2026-12-12)
 
 ## oxlight against Shiki
 
-Same grammars and themes, so the same work and the same HTML. Shiki 4.6 on
-Node 22, best of 15 runs.
+Same grammars and themes, so the same work and the same HTML. oxlight 0.2.0
+against Shiki 4.6 on Node 22, best of 15 runs, 2026-12-11.
 
-| Input | oxlight | Shiki 4.6 | Speedup |
+| Input | oxlight 0.2.0 | Shiki 4.6 | Speedup |
 | --- | ---: | ---: | ---: |
-| Rust, 201 KB, `github-dark` | 118 ms | 277 ms | **2.3×** |
-| Rust, 201 KB, `github-light` and `github-dark` | 134 ms | 549 ms | **4.1×** |
-| JSON, 341 KB | 58 ms | 149 ms | **2.6×** |
-| JavaScript, 48 KB | 84 ms | 97 ms | 1.15× |
+| Rust, 267 KB, `github-dark` | 42 ms | 371 ms | **8.8×** |
+| Rust, 267 KB, `github-light` and `github-dark` | 60 ms | 780 ms | **13×** |
+| JSON, 341 KB | 32 ms | 163 ms | **5.1×** |
+| JavaScript, 49 KB | 15 ms | 103 ms | **6.8×** |
 
-On JavaScript, both spend their time in the same Oniguruma searches. syntect,
-with its own Sublime syntaxes, takes 346 ms on the Rust file and 88 ms on the
-JavaScript one.
+oxlight 0.2.0 replaces Oniguruma with [ferroni](https://crates.io/crates/ferroni)'s
+multi-pattern scanner, tokenizes once for all themes and skips the regexes
+that cannot match a line. Against oxlight 0.1.3, it is 4.3 times faster on
+Rust with one theme, 2.9 times with two themes and 1.6 times on JSON.
 
-[Method and commands](https://github.com/oxmark/oxlight/blob/main/docs/performance.md#comparison-with-shiki-and-syntect)
+[Method and commands](https://github.com/oxmark/oxlight/blob/main/docs/performance.md#ferronis-scanner-2026-12-11)
 
 ## oxmaid against Mermaid
 
-Mermaid 12.3 in Chromium, best of 20 renders after 3 warm-up renders. The
-Mermaid column does not count the browser start that a tool such as
-mermaid-cli adds on top.
+oxmaid `main` (after 0.4.0) against Mermaid 12.4.1 in Chromium, best of 20
+renders after 3 warm-up renders, two alternated sessions averaged,
+2026-12-12. The Mermaid column does not count the browser start that a tool
+such as mermaid-cli adds on top.
 
-| Diagram | oxmaid | Mermaid 12.3 | Speedup |
+| Diagram | oxmaid | Mermaid 12.4.1 | Speedup |
 | --- | ---: | ---: | ---: |
-| Flowchart (`basic.mmd`) | 0.71 ms | 37.8 ms | **53×** |
-| Class diagram (`class.mmd`) | 1.01 ms | 66.8 ms | **66×** |
-| Flowchart with links (`links.mmd`) | 1.07 ms | 50.3 ms | **47×** |
-| Nested flowchart (`nested.mmd`) | 0.84 ms | 38.0 ms | **45×** |
-| Sequence diagram (`sequence.mmd`) | 0.36 ms | 15.9 ms | **45×** |
-| Flowchart shapes (`shapes.mmd`) | 0.96 ms | 49.5 ms | **52×** |
-| Subgraphs (`subgraphs.mmd`) | 0.95 ms | 38.4 ms | **40×** |
+| Flowchart (`basic.mmd`) | 1.04 ms | 50.1 ms | **48×** |
+| Class diagram (`class.mmd`) | 1.33 ms | 96.8 ms | **73×** |
+| Flowchart with links (`links.mmd`) | 1.47 ms | 69.7 ms | **47×** |
+| Nested flowchart (`nested.mmd`) | 1.23 ms | 52.1 ms | **42×** |
+| Sequence diagram (`sequence.mmd`) | 0.50 ms | 23.5 ms | **47×** |
+| Flowchart shapes (`shapes.mmd`) | 2.28 ms | 68.4 ms | **30×** |
+| Subgraphs (`subgraphs.mmd`) | 1.34 ms | 52.7 ms | **39×** |
 
 [Method and commands](https://github.com/oxmark/oxmaid/blob/main/docs/performance.md#comparison-with-mermaid)
 
 ## npm package against Comark
 
 `@oxmark/oxmark` runs the same engine in WebAssembly. Node.js 22, median of the
-runs.
+runs, 2026-12-12.
 
 | Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
 | --- | ---: | ---: | ---: |
-| READMEs, 527 KB | 18.9 ms | 14.3 ms | 198 ms |
-| Short document (114 bytes) ×1000 | 12.0 ms | 11.3 ms | 84 ms |
+| READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
+| Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
 
-That is 10 times faster than Comark with the same defaults. Highlighting is
-slower than Shiki's for now in WebAssembly: 290 KB of TypeScript in fences takes
-565 ms, against 375 ms for `@comark/plugin-shiki`, because Oniguruma runs
-without the computed gotos it uses natively.
+That is 9 times faster than Comark with the same defaults. For highlighting,
+290 KB of TypeScript in fences with two themes:
+
+| Input | oxmark, oxlight 0.1 (package 0.1.0) | oxmark, oxlight 0.2 | Comark 0.10 + `@comark/plugin-shiki` |
+| --- | ---: | ---: | ---: |
+| 290 KB of TypeScript, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
+
+The published 0.1.0 package runs Oniguruma compiled to WebAssembly and is 1.6
+times slower than Shiki. Built on oxlight 0.2.0, highlighting is 6.5 times
+faster and 4 times faster than Shiki; the next release of the package brings
+it.
 
 [Method and commands](https://github.com/oxmark/oxmark-js#performance)
 
 ## PHP extension against PHP Markdown libraries
 
-PHP 8.3 with OPcache and the tracing JIT on for every engine, median of the
-runs.
+Extension 0.4.0, PHP 8.3 with OPcache and the tracing JIT on for every engine,
+median of the runs, 2026-12-12.
 
-| Input | oxmark, GFM | oxmark, Comark defaults | league/commonmark 2.10, GFM | league/commonmark 2.10, CommonMark | Parsedown 1.7 |
+| Input | oxmark, GFM | oxmark, Comark defaults | league/commonmark 2.10, GFM | league/commonmark 2.10, CommonMark | Parsedown 1.8 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 232 READMEs, 964 KB | 7.8 ms | 11.2 ms | 250 ms | 223 ms | 40 ms |
-| Short document (143 bytes) ×1000 | 2.6 ms | 3.0 ms | 149 ms | 152 ms | 14.7 ms |
+| 214 READMEs, 899 KB | 9.7 ms | 11.8 ms | 285 ms | 253 ms | 75 ms |
+| Short document (143 bytes) ×1000 | 3.7 ms | 4.2 ms | 207 ms | 193 ms | 30 ms |
 
-That is **32 times faster than league/commonmark** and **5 times faster than
+That is **29 times faster than league/commonmark** and **8 times faster than
 Parsedown** on the READMEs. The engines do different work: Comark defaults add
 components, attributes, heading ids and sanitization, and Parsedown follows
 neither CommonMark nor GFM. Neither PHP library highlights code or renders
-Mermaid; the extension does both natively.
+Mermaid; the extension does both natively. With oxlight 0.2.0, highlighting
+228 KB of Rust code goes from 152 ms to 50 ms (×3.0), once the extension moves
+to it.
 
 [Method and commands](https://github.com/oxmark/oxmark-php-ext#performance)

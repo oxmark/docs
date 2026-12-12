@@ -8,7 +8,7 @@ description: "Move a Comark renderer to Rust, PHP or WebAssembly with Oxmark: sa
 oxmark parses the same syntax as [Comark](https://github.com/comarkdown/comark)
 and writes the same HTML. Moving a renderer from Node.js to Rust or PHP is
 mostly a matter of replacing function calls. To stay in JavaScript, the
-[npm package](/js/) runs the same engine in WebAssembly, 10 times faster than
+[npm package](/js/) runs the same engine in WebAssembly, 9 times faster than
 Comark: `toHtml(md)` replaces `await renderHtml(md)`. Styles, components written for
 Comark's output, and existing content keep working.
 
@@ -100,6 +100,6 @@ only.
 
 ## What you gain
 
-18 to 21 times faster rendering, twice as fast with highlighting, server-side
+15 to 22 times faster rendering, 6.5 times faster with highlighting, server-side
 Mermaid SVG, and no Node.js process next to your Rust or PHP application. See
 the [benchmarks](/guide/benchmarks#oxmark-against-comark).

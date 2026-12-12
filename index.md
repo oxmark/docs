@@ -30,7 +30,7 @@ features:
       width: 40
       height: 40
     title: oxmark
-    details: Comark, Markdown with components, in Rust. Passes all 652 CommonMark examples and renders 18 to 21 times faster than Comark.
+    details: Comark, Markdown with components, in Rust. Passes all 652 CommonMark examples and renders 15 to 22 times faster than Comark.
     link: /rust/oxmark
     linkText: Read the guide
   - icon:
@@ -39,7 +39,7 @@ features:
       width: 40
       height: 40
     title: oxlight
-    details: A port of Shiki. Same TextMate grammars, same VS Code themes, same HTML byte for byte, 2.3 to 4.1 times faster.
+    details: A port of Shiki. Same TextMate grammars, same VS Code themes, same HTML byte for byte, 5 to 13 times faster.
     link: /rust/oxlight
     linkText: Read the guide
   - icon:
@@ -48,7 +48,7 @@ features:
       width: 40
       height: 40
     title: oxmaid
-    details: A port of Mermaid 12.4 that writes SVG without a browser. Over 1,900 of Mermaid's own test cases give the same SVG, 40 to 66 times faster.
+    details: A port of Mermaid 12.4 that writes SVG without a browser. Over 1,900 of Mermaid's own test cases give the same SVG, 30 to 73 times faster.
     link: /rust/oxmaid
     linkText: Read the guide
   - icon:
@@ -57,7 +57,7 @@ features:
       width: 40
       height: 40
     title: PHP
-    details: A native extension and a Composer library. 32 times faster than league/commonmark, with code highlighting and Mermaid built in.
+    details: A native extension and a Composer library. 29 times faster than league/commonmark, with code highlighting and Mermaid built in.
     link: /php/library
     linkText: Use it from PHP
   - icon:

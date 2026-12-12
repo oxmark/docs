@@ -1,6 +1,6 @@
 ---
 title: "Migrate from Shiki to oxlight"
-description: "Highlight code in Rust with the same TextMate grammars, VS Code themes and HTML as Shiki, 2.3 to 4.1 times faster: function, option and transformer mapping."
+description: "Highlight code in Rust with the same TextMate grammars, VS Code themes and HTML as Shiki, 5 to 13 times faster: function, option and transformer mapping."
 ---
 
 # Migrate from Shiki
@@ -95,5 +95,5 @@ such. Post-process the HTML, or use `code_to_tokens` and write your own HTML.
 
 ## What you gain
 
-2.3 to 4.1 times faster highlighting, and no JavaScript engine. See the
+5 to 13 times faster highlighting, and no JavaScript engine. See the
 [benchmarks](/guide/benchmarks#oxlight-against-shiki).

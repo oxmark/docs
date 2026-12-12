@@ -42,8 +42,8 @@ Oxmark gives the same output from a native library:
   same HTML as Shiki; oxmaid writes the same SVG as Mermaid in Chromium for most
   of Mermaid's own end-to-end cases. A page rendered with Oxmark looks the same
   as one rendered with the originals, and styles written for them keep working.
-- **Faster.** 18 to 21 times faster than Comark, up to 4.1 times faster than
-  Shiki, 40 to 66 times faster than Mermaid in Chromium. See the
+- **Faster.** 15 to 22 times faster than Comark, 5 to 13 times faster than
+  Shiki, 30 to 73 times faster than Mermaid in Chromium. See the
   [benchmarks](/guide/benchmarks).
 - **Safe.** The HTML is sanitized by default, parsing is linear on hostile
   input, nesting is bounded, and the cores have no `unsafe` code.

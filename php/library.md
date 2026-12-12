@@ -159,8 +159,8 @@ html.dark .shiki span {
 
 ## Performance
 
-On 232 real-world READMEs, the library renders GitHub Flavored Markdown 32
-times faster than league/commonmark and 5 times faster than Parsedown. See the
+On 214 real-world READMEs, the library renders GitHub Flavored Markdown 29
+times faster than league/commonmark and 8 times faster than Parsedown. See the
 [benchmarks](/guide/benchmarks#php-extension-against-php-markdown-libraries).
 
 ## Source

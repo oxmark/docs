@@ -1,13 +1,13 @@
 ---
 title: "Migrate from Parsedown to Oxmark"
-description: "Replace Parsedown with a CommonMark and GFM compliant PHP Markdown renderer that is 5 times faster, safe by default, with highlighting and Mermaid diagrams."
+description: "Replace Parsedown with a CommonMark and GFM compliant PHP Markdown renderer that is 8 times faster, safe by default, with highlighting and Mermaid diagrams."
 ---
 
 # Migrate from Parsedown
 
 [Parsedown](https://parsedown.org) is fast for a pure-PHP parser, but it
 follows neither CommonMark nor GFM, so its HTML differs from other engines on
-many documents. The [Oxmark library](/php/library) is 5 times faster, follows
+many documents. The [Oxmark library](/php/library) is 8 times faster, follows
 both specifications, and is safe by default.
 
 ## Install
@@ -50,10 +50,10 @@ sample of your content with both and compare the HTML before switching.
 
 ## What you gain
 
-| 232 READMEs, 964 KB | Time |
+| 214 READMEs, 899 KB | Time |
 | --- | ---: |
-| Oxmark, GFM | 7.8 ms |
-| Parsedown 1.7 | 40 ms |
+| Oxmark, GFM | 9.7 ms |
+| Parsedown 1.8 | 75 ms |
 
 On top of the speed: tables, task lists, footnotes, front matter, code
 highlighting and Mermaid diagrams, and a [security model](/rust/security) made
