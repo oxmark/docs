@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://oxmark.cigalis.fr/sitemap.xml
+
+# Documentation for LLMs: https://oxmark.cigalis.fr/llms.txt
+# Full text in one file: https://oxmark.cigalis.fr/llms-full.txt
