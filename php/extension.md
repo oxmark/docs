@@ -59,9 +59,10 @@ source to `/usr/src/php/ext/oxmark`, then run `docker-php-ext-install oxmark`.
 oxmark_render(string $markdown, ?array $options = null): array
 ```
 
-Returns `['html' => string, 'frontmatter' => ?string, 'headings' => list<array{level: int, id: ?string, text: string}>]`.
+Returns `['html' => string, 'frontmatter' => ?string, 'headings' => list<array{level: int, id: ?string, text: string}>, 'css' => ?string]`.
 `frontmatter` is the YAML front matter as JSON (decode it with `json_decode`),
-or `null`. Code blocks are highlighted out of the box with the embedded
+or `null`. `css` is the stylesheet of the `style-to-class` transformer, or
+`null` when it is off. Code blocks are highlighted out of the box with the embedded
 grammars.
 
 ```php
@@ -104,9 +105,30 @@ The comments are removed and the lines get Shiki's classes (`line diff add`,
 `line highlighted`, `line focused`, `line highlighted error`...), and the
 `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style them as the
 [Shiki documentation](https://shiki.style/packages/transformers) shows.
-`meta-highlight` highlights the lines listed in the rest of the fence's info
-string, such as `lines={1,3}`; Comark's own `{1,3}` after the language works
-without it. Inline code is not transformed.
+Inline code is not transformed. All 14 transformers of `@shikijs/transformers`
+are available (extension 0.5.0 and later), with or without the
+`@shikijs/transformers:` prefix:
+
+| Name | Effect |
+| --- | --- |
+| `notation-diff` | `[!code ++]`, `[!code --]` |
+| `notation-highlight` | `[!code highlight]`, `[!code hl:3]` |
+| `notation-highlight-word` | `[!code word:name]` wraps the word in `highlighted-word` |
+| `notation-focus` | `[!code focus]` |
+| `notation-error-level` | `[!code error]`, `[!code warning]`, `[!code info]` |
+| `meta-highlight` | lines listed in the info string, such as `lines={1,3}`; Comark's own `{1,3}` after the language works without it |
+| `meta-word-highlight` | words listed in the info string, such as `/name/` |
+| `render-whitespace` | `space` and `tab` spans for whitespace |
+| `render-indent-guides` | `indent` spans for indentation |
+| `render-line-number` | a `line-number` span at the start of each line |
+| `remove-comments` | removes comments |
+| `remove-line-break` | joins the lines |
+| `remove-notation-escape` | turns `[\!code` back into `[!code` |
+| `style-to-class` | `__shiki_` classes instead of inline styles, their CSS in the `css` entry of the result |
+
+`style-to-class` names each class after its style, so the names are stable. The
+highlighter remembers the classes for the life of the PHP process, so `css`
+holds the rules of every class made so far, a superset of what the page needs.
 
 ### `oxmark_to_html()`
 

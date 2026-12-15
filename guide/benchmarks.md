@@ -24,8 +24,7 @@ alternated sessions, 2026-12-12.
 | Markdown with 228 KB of Rust code, highlighted in light and dark themes | 50 ms (oxlight 0.2) | 325 ms (`@comark/plugin-shiki`) | **6.5×** |
 
 oxlight 0.2.0 makes the highlighted document 3.2 times faster than oxlight
-0.1.3 (144 ms). oxmark 0.4.0 on crates.io still depends on oxlight 0.1: the
-gain reaches it with the oxmark release that moves to oxlight 0.2.
+0.1.3 (144 ms). oxmark ships with it since 0.5.0.
 
 Among Rust engines, on 835 KB of READMEs, `Options::gfm()` renders at about
 148 MB/s, against 234 MB/s for pulldown-cmark and 105 MB/s for comrak
@@ -89,10 +88,9 @@ That is 9 times faster than Comark with the same defaults. For highlighting,
 | --- | ---: | ---: | ---: |
 | 290 KB of TypeScript, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
 
-The published 0.1.0 package runs Oniguruma compiled to WebAssembly and is 1.6
-times slower than Shiki. Built on oxlight 0.2.0, highlighting is 6.5 times
-faster and 4 times faster than Shiki; the next release of the package brings
-it.
+Package 0.1.0 ran Oniguruma compiled to WebAssembly and was 1.6 times slower
+than Shiki. Since 0.2.0, the package highlights with oxlight 0.2 or later:
+6.5 times faster than before, and 4 times faster than Shiki.
 
 [Method and commands](https://github.com/oxmark/oxmark-js#performance)
 
@@ -110,8 +108,8 @@ That is **29 times faster than league/commonmark** and **8 times faster than
 Parsedown** on the READMEs. The engines do different work: Comark defaults add
 components, attributes, heading ids and sanitization, and Parsedown follows
 neither CommonMark nor GFM. Neither PHP library highlights code or renders
-Mermaid; the extension does both natively. With oxlight 0.2.0, highlighting
-228 KB of Rust code goes from 152 ms to 50 ms (×3.0), once the extension moves
-to it.
+Mermaid; the extension does both natively. Since extension 0.5.0, which moved to
+oxlight 0.2 and later, highlighting 228 KB of Rust code takes 50 ms instead of
+152 ms (×3.0).
 
 [Method and commands](https://github.com/oxmark/oxmark-php-ext#performance)

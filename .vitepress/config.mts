@@ -53,7 +53,7 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ['README.md'],
   lastUpdated: true,
-  sitemap: { hostname: 'https://oxmark.cigalis.fr' },
+  sitemap: { hostname },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#c2410c' }],

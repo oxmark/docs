@@ -72,11 +72,10 @@ Comark's `Mermaid` component. In PHP, it is the default. See
 
 ## Differences
 
-oxmaid targets Mermaid **12.4.1**, including its `layered` and `grid` layouts. Most of Mermaid's own end-to-end cases give
-the same SVG byte for byte; the [conformance table](/rust/oxmaid-conformance)
-shows, per diagram type, how many still differ. Known differences:
+oxmaid targets Mermaid **12.4.1**, including its `layered` and `grid` layouts. Every comparable case of Mermaid's own end-to-end corpus but
+one gives the same SVG byte for byte (some cases are random in Mermaid itself);
+see the [conformance table](/rust/oxmaid-conformance). Known differences:
 
-- placement, edge routing and text wrapping on the cases counted as gaps;
 - icons depend on built-in assets and the fonts available to the SVG viewer;
 - `themeCSS` is ignored for sequence diagrams;
 - the hand-drawn look uses fixed rough.js control points instead of random

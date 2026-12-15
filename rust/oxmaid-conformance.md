@@ -23,41 +23,41 @@ for its own end-to-end test corpus: 2,467 diagram sources.
 
 | Diagram | Cases | Byte-identical | With seed | Known gaps | Random in Mermaid |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| agentflow | 39 | 15 | 0 | 24 | 0 |
+| agentflow | 39 | 18 | 21 | 0 | 0 |
 | architecture | 20 | 10 | 0 | 0 | 10 |
 | block | 58 | 41 | 6 | 0 | 11 |
 | c4 | 32 | 32 | 0 | 0 | 0 |
-| class | 229 | 0 | 190 | 39 | 0 |
+| class | 229 | 0 | 229 | 0 | 0 |
 | cynefin | 12 | 12 | 0 | 0 | 0 |
-| er | 208 | 81 | 78 | 49 | 0 |
+| er | 208 | 81 | 127 | 0 | 0 |
 | event modeling | 6 | 6 | 0 | 0 | 0 |
-| flowchart | 745 | 445 | 101 | 199 | 0 |
+| flowchart | 745 | 506 | 239 | 0 | 0 |
 | gantt | 52 | 2 | 0 | 0 | 50 |
-| gitgraph | 135 | 72 | 0 | 1 | 62 |
-| grid | 37 | 33 | 3 | 1 | 0 |
+| gitgraph | 135 | 73 | 0 | 0 | 62 |
+| grid | 37 | 33 | 4 | 0 | 0 |
 | info | 2 | 2 | 0 | 0 | 0 |
-| ishikawa | 13 | 12 | 0 | 1 | 0 |
+| ishikawa | 13 | 12 | 1 | 0 | 0 |
 | journey | 18 | 18 | 0 | 0 | 0 |
 | kanban | 11 | 11 | 0 | 0 | 0 |
-| mindmap | 34 | 33 | 0 | 1 | 0 |
+| mindmap | 34 | 34 | 0 | 0 | 0 |
 | packet | 6 | 6 | 0 | 0 | 0 |
 | pie | 24 | 24 | 0 | 0 | 0 |
 | quadrant chart | 14 | 14 | 0 | 0 | 0 |
 | radar | 6 | 6 | 0 | 0 | 0 |
 | railroad | 9 | 9 | 0 | 0 | 0 |
-| requirement | 171 | 0 | 150 | 21 | 0 |
+| requirement | 171 | 0 | 171 | 0 | 0 |
 | sankey | 18 | 18 | 0 | 0 | 0 |
-| sequence | 193 | 190 | 0 | 3 | 0 |
-| state | 147 | 90 | 24 | 4 | 29 |
-| swimlane | 50 | 19 | 0 | 31 | 0 |
+| sequence | 193 | 193 | 0 | 0 | 0 |
+| state | 147 | 91 | 27 | 0 | 29 |
+| swimlane | 50 | 32 | 18 | 0 | 0 |
 | timeline | 30 | 30 | 0 | 0 | 0 |
 | tree view | 15 | 15 | 0 | 0 | 0 |
-| treemap | 26 | 25 | 0 | 1 | 0 |
-| usecase | 28 | 17 | 10 | 1 | 0 |
-| venn | 21 | 14 | 0 | 7 | 0 |
+| treemap | 26 | 26 | 0 | 0 | 0 |
+| usecase | 28 | 18 | 10 | 0 | 0 |
+| venn | 21 | 21 | 0 | 0 | 0 |
 | wardley | 10 | 10 | 0 | 0 | 0 |
 | xychart | 48 | 47 | 0 | 1 | 0 |
-| **total** | **2467** | **1359** | **562** | **384** | **162** |
+| **total** | **2467** | **1451** | **853** | **1** | **162** |
 
 The flowchart, sequence and class parsers are also checked against Mermaid's
 parse results (440, 270 and 416 cases).
@@ -69,8 +69,7 @@ the current figures.
 
 ## Known differences
 
-- Placement, edge routing, text wrapping and hand-drawn effects can differ from
-  Mermaid on the cases counted as known gaps.
+- One case of the corpus, an XY chart, still differs from Mermaid.
 - Icons depend on built-in assets and on the fonts available to the SVG viewer.
 - Sequence diagrams ignore the `themeCSS` option.
 - Class diagrams: `htmlLabels: false` still produces HTML labels, an empty

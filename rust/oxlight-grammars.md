@@ -36,11 +36,11 @@ grammars, embedded in your binary:
 
 ```toml
 [dependencies]
-oxlight = { version = "0.1", features = ["bundled-grammars"] }
+oxlight = { version = "0.3", features = ["bundled-grammars"] }
 ```
 
 Generate the pack from an oxlight checkout. It uses `tm-grammars` 1.32.22 with
-Shiki 4.6.0's rules for language ids, aliases and dependencies:
+Shiki 4.6.1's rules for language ids, aliases and dependencies:
 
 ```sh
 cd scripts/fixtures
