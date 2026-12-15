@@ -10,7 +10,7 @@ off by default, so the core keeps no dependencies.
 
 ```toml
 [dependencies]
-oxmark = { version = "0.4", features = ["highlight", "mermaid"] }
+oxmark = { version = "0.6", features = ["highlight", "mermaid"] }
 ```
 
 ## Code highlighting

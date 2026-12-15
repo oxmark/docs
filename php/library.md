@@ -50,6 +50,7 @@ $page->headings;             // list<Oxmark\Heading>, for a table of contents
 | `frontmatterJson` | `?string` | The YAML front matter as JSON, or `null` |
 | `frontmatter()` | `array` | The front matter decoded, `[]` when there is none |
 | `headings` | `list<Heading>` | The top-level headings: `level`, `id` and plain `text` |
+| `css` | `?string` | The stylesheet of `Transformer::StyleToClass`, or `null` |
 
 Code blocks are highlighted with the grammars embedded in the extension (about
 250 languages) and the GitHub light and dark themes, and Mermaid fences become
@@ -111,7 +112,7 @@ sanitization rules in [Security](/rust/security): they are the same in PHP.
 
 Shiki's notation comments annotate lines of highlighted code blocks, as with
 `@shikijs/transformers` in Comark. They are off by default, as in Comark
-(library 0.4.0 and later, with `ext-oxmark` 0.4.0):
+(library 0.4.0 and later; all 14 transformers since 0.5.0):
 
 ```php
 use Oxmark\{RenderOptions, Renderer, Transformer};
@@ -127,7 +128,7 @@ console.log(a) // [!code focus]
 ```
 ````
 
-`Transformer::notations()` enables the four comment notations; pick cases to
+`Transformer::notations()` enables the five comment notations; pick cases to
 enable fewer:
 
 | Case | Comment | Line classes |
@@ -136,7 +137,25 @@ enable fewer:
 | `Transformer::NotationHighlight` | `// [!code highlight]`, `// [!code hl:3]` | `highlighted` |
 | `Transformer::NotationFocus` | `// [!code focus]` | `focused` |
 | `Transformer::NotationErrorLevel` | `// [!code error]`, `warning`, `info` | `highlighted error`... |
+| `Transformer::NotationHighlightWord` | `// [!code word:name]` | `highlighted-word` around the word |
 | `Transformer::MetaHighlight` | `{1,3-5}` in the rest of the info string, such as `lines={1,3}` | `highlighted` |
+| `Transformer::MetaWordHighlight` | `/name/` in the rest of the info string | `highlighted-word` around the word |
+
+The other transformers of `@shikijs/transformers` change the rendering itself:
+
+| Case | Effect |
+| --- | --- |
+| `Transformer::RenderWhitespace` | `space` and `tab` spans around whitespace |
+| `Transformer::RenderIndentGuides` | `indent` spans around each level of indentation |
+| `Transformer::RenderLineNumber` | a `line-number` span at the start of each line |
+| `Transformer::RemoveComments` | removes the comments |
+| `Transformer::RemoveLineBreak` | joins the lines |
+| `Transformer::RemoveNotationEscape` | turns `[\!code` back into `[!code` |
+| `Transformer::StyleToClass` | `__shiki_` classes instead of inline styles, with their stylesheet in `$page->css` |
+
+`StyleToClass` names each class after its style, so the names are stable. The
+extension remembers the classes for the life of the PHP process, so `$page->css`
+holds every class made so far, a superset of what the page needs.
 
 The comments are removed, a line holding only a comment is dropped, and the
 `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these

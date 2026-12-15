@@ -69,21 +69,30 @@ Shiki's `defaultColor`, `cssVariablePrefix` and `colorsRendering`.
 | `mergeWhitespaces`, `mergeSameStyleTokens` | `merge_whitespaces`, `merge_same_style_tokens` |
 | `tabindex`, `rootStyle` | `tabindex`, `root_style` |
 | `includeExplanation: 'scopeName'` | `include_scopes` |
-| `transformers` (line transformers of `@shikijs/transformers`) | `transformers` |
+| `transformers` (the transformers of `@shikijs/transformers`) | `transformers` |
 | `meta: { __raw }` | `meta` |
 
-## Line transformers
+## Transformers
 
-`code_to_html` can apply the line transformers of `@shikijs/transformers`, with
-their default class names:
+`code_to_html` and `code_to_lines` apply the transformers of
+`@shikijs/transformers`, in the order given, with their default options:
 
-| Shiki | oxlight | Marks |
+| Shiki | oxlight | Effect |
 | --- | --- | --- |
 | `transformerNotationDiff()` | `Transformer::NotationDiff` | `// [!code ++]`, `// [!code --]` |
 | `transformerNotationHighlight()` | `Transformer::NotationHighlight` | `// [!code highlight]`, `// [!code hl:3]` |
+| `transformerNotationWordHighlight()` | `Transformer::NotationWordHighlight` | `// [!code word:Hello]`, `// [!code word:Hello:1]` |
 | `transformerNotationFocus()` | `Transformer::NotationFocus` | `// [!code focus]` |
 | `transformerNotationErrorLevel()` | `Transformer::NotationErrorLevel` | `// [!code error]`, `warning`, `info` |
+| `transformerRenderWhitespace()` | `Transformer::RenderWhitespace` | spaces and tabs as `.space` / `.tab` spans |
+| `transformerRenderIndentGuides()` | `Transformer::RenderIndentGuides` | indentation as `.indent` spans, `{indent:4}` in `meta` |
+| `transformerRenderLineNumber()` | `Transformer::RenderLineNumber` | `<span class="line-number">1</span>` in each line |
 | `transformerMetaHighlight()` | `Transformer::MetaHighlight` | `{1,3-5}` in `meta` |
+| `transformerMetaWordHighlight()` | `Transformer::MetaWordHighlight` | `/Hello/` in `meta` |
+| `transformerRemoveComments()` | `Transformer::RemoveComments` | drops comments (no `includeExplanation` needed) |
+| `transformerRemoveLineBreak()` | `Transformer::RemoveLineBreak` | drops the `\n` between lines |
+| `transformerRemoveNotationEscape()` | `Transformer::RemoveNotationEscape` | `[\!code ...]` shows as `[!code ...]` |
+| `transformerStyleToClass()` | `Transformer::StyleToClass` | `__shiki_` classes, CSS from `Highlighter::style_to_class_css` |
 
 ```rust
 use oxlight::{HighlightOptions, Transformer};
@@ -94,13 +103,21 @@ let html = highlighter.code_to_html("const a = 1 // [!code ++]", &options)?;
 ```
 
 The notation comments are removed from the output, and a line holding only a
-notation is dropped. Style the classes (`.line.diff.add`,
-`.has-focused .line:not(.focused)`...) as the Shiki documentation shows.
+notation is dropped. Style the classes (`.line.diff.add`, `.has-focused
+.line:not(.focused)`...) as the Shiki documentation shows.
+
+`Transformer::StyleToClass` keeps its classes in the highlighter, like the
+registry of the Shiki transformer: `style_to_class_css()` returns the CSS of
+every class made so far, and `clear_style_to_class()` forgets them.
 
 `Transformer::name` and `FromStr` use the names of `@shikijs/transformers`
-(`notation-diff`, `notation-highlight`, `notation-focus`,
-`notation-error-level`, `meta-highlight`), for bindings that take them as
-strings.
+(`notation-diff`, `notation-highlight-word`, `render-whitespace`,
+`style-to-class`...), with or without the `@shikijs/transformers:` prefix,
+for bindings that take them as strings.
+
+`transformerNotationMap` and `transformerCompactLineOptions` need options
+(class maps, line lists) and have no `Transformer`. Custom transformers are
+not supported.
 
 ## Your own markup
 

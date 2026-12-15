@@ -68,6 +68,7 @@ The same code runs in Node.js, where `init()` does nothing and
 | `mermaid` | `"svg"` (inline SVG), `"component"` (Comark's `<mermaid>` element) or `"off"` (code block) | `"svg"` |
 | `idPrefix` | Prefix of the Mermaid SVG ids, 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
 | `highlighter` | a `Highlighter`, or `false` for none | the bundled grammars in Node.js, none in browsers |
+| `transformers` | names of `@shikijs/transformers`, see [Transformers](#transformers) (0.2.0 and later) | `[]` |
 
 Unknown options and wrong types throw a `TypeError`, so that a typo does not
 fall back to a default silently.
@@ -107,6 +108,41 @@ toHtml(markdown, { highlighter });
 
 A `Highlighter` lives in WebAssembly memory: create it once and reuse it.
 
+## Transformers
+
+`transformers` applies the transformers of `@shikijs/transformers` to
+highlighted code blocks, in order, like Comark's `transformers` option. Pass
+their names (with or without the `@shikijs/transformers:` prefix):
+
+```ts
+toHtml(markdown, { transformers: ["notation-diff", "notation-focus", "render-line-number"] });
+```
+
+| Name | Effect |
+| --- | --- |
+| `notation-diff` | `// [!code ++]`, `// [!code --]` |
+| `notation-highlight` | `// [!code highlight]`, `// [!code hl:3]` |
+| `notation-highlight-word` | `// [!code word:Hello]` |
+| `notation-focus` | `// [!code focus]` |
+| `notation-error-level` | `// [!code error]`, `warning`, `info` |
+| `render-whitespace` | spaces and tabs as `.space` / `.tab` spans |
+| `render-indent-guides` | indentation as `.indent` spans (`{indent:4}` in the info string) |
+| `render-line-number` | `<span class="line-number">1</span>` in each line |
+| `meta-highlight` | `{1,3-5}` in the info string |
+| `meta-word-highlight` | `/Hello/` in the info string |
+| `remove-comments` | removes comments |
+| `remove-line-break` | removes the line breaks, for `.line { display: block }` |
+| `remove-notation-escape` | `[\!code ...]` shows as `[!code ...]` |
+| `style-to-class` | `__shiki_` classes instead of styles, CSS from `highlighter.styleToClassCss()` |
+
+They run with their default options and the HTML matches Comark with
+`@comark/plugin-shiki`, except that `remove-comments` works (Comark leaves the
+block unhighlighted because it does not ask Shiki for scopes). Style the classes
+as the [Shiki documentation](https://shiki.style/packages/transformers) shows.
+`style-to-class` keeps its classes in the highlighter: `styleToClassCss()`
+returns the CSS of all the classes made so far, and `clearStyleToClass()`
+forgets them. Custom transformers are not supported.
+
 ## Performance
 
 On 454 KB of real-world READMEs, `@oxmark/oxmark` renders **9 times faster
@@ -118,11 +154,10 @@ preset. Median of the runs, Node.js 22, 4 vCPU cloud container, 2026-12-12:
 | READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
 | Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
 
-The published 0.1.0 package highlights with oxlight 0.1, which runs
-Oniguruma compiled to WebAssembly: 290 KB of TypeScript in fences takes
-537 ms, against 331 ms for `@comark/plugin-shiki` 0.10. Built on oxlight
-0.2.0, which replaces Oniguruma with ferroni, the same document takes 83 ms,
-4 times faster than Shiki. The next release of the package brings that gain.
+Since 0.2.0, the package highlights with oxlight 0.2 or later, which replaces
+Oniguruma with ferroni: 290 KB of TypeScript in fences takes 83 ms, against
+331 ms for `@comark/plugin-shiki` 0.10 (4 times faster) and 537 ms for the
+0.1.0 package.
 
 Comark renders Mermaid on the client with Mermaid itself; `@oxmark/oxmark`
 renders the SVG during the conversion, without a browser.

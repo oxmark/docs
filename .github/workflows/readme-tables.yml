@@ -1,0 +1,22 @@
+name: README tables
+
+# The benchmark, conformance, option and transformer tables are copied from
+# the libraries' READMEs. Fail when a README moved on and the site did not.
+on:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/check-readme-tables.mjs
