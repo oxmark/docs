@@ -10,7 +10,7 @@ off by default, so the core keeps no dependencies.
 
 ```toml
 [dependencies]
-oxmark = { version = "0.6", features = ["highlight", "mermaid"] }
+oxmark = { version = "0.8", features = ["highlight", "mermaid"] }
 ```
 
 ## Code highlighting
@@ -107,6 +107,18 @@ With `Mermaid::Svg`, each diagram becomes
 gets the id `{id_prefix}-0`, `{id_prefix}-1`... and its styles are scoped to
 it, so give each document of a page its own `id_prefix`. A diagram that oxmaid
 cannot draw, such as one with a syntax error, is rendered as a code block.
+
+Diagrams look like Mermaid 12's. For Mermaid 13's look, enable the `mermaid13`
+feature instead of `mermaid` and start from
+`oxmaid::RenderOptions::mermaid13()`:
+
+```toml
+[dependencies]
+oxmark = { version = "0.8", features = ["highlight", "mermaid13"] }
+```
+
+`mermaid13` includes `mermaid` and adds several megabytes to a binary. See
+[Mermaid 13](/rust/oxmaid#mermaid-13).
 
 The SVG is safe to inline: oxmaid escapes text and attributes, keeps only plain
 inline tags (`<b>`, `<em>`...) in labels, turns `javascript:` links into

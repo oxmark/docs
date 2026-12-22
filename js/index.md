@@ -15,6 +15,8 @@ browsers.
 npm install @oxmark/oxmark
 ```
 
+Node.js 22 or later is required since 0.4.0.
+
 ## Render Markdown
 
 In Node.js, Deno and Bun, the module loads when it is imported, and code blocks
