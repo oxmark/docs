@@ -86,6 +86,34 @@ recorded from Mermaid's grid corpus.
 - font, spacing, padding and color overrides, which apply to classic
   flowcharts.
 
+## Mermaid 13
+
+Mermaid 13 is a rewrite whose SVG differs from Mermaid 12's for every diagram
+type. oxmaid renders like Mermaid 12.4.1 by default, and like Mermaid 13.0.0
+when you ask for it (oxmaid 0.7 and later):
+
+```rust
+let options = oxmaid::RenderOptions::mermaid13();
+let svg = oxmaid::render_with("pie\n\"a\": 1", &options)?;
+```
+
+With these options, only `id_prefix`, the limits and `now` (the instant that
+Gantt charts take as today) apply. Fonts and colors come from the diagram's own
+configuration. The edge limit is 5,000, as in Mermaid 13.
+
+The renderer is behind the `mermaid13` Cargo feature, on by default. It adds
+several megabytes to a binary, so leave it out where size matters, such as in
+WebAssembly:
+
+```toml
+[dependencies]
+oxmaid = { version = "0.7", default-features = false }
+```
+
+oxmark does not build it unless you enable
+[its own `mermaid13` feature](/rust/highlighting-and-mermaid#mermaid-diagrams).
+The PHP extension and the npm package render Mermaid 12 only.
+
 ## Supported diagrams
 
 | Diagram | Source headers |
