@@ -17,8 +17,8 @@ December 2026.
 | Your own server or VPS | Yes | [PIE](#ubuntu-and-debian-servers) |
 | Laravel Forge | Yes | [A recipe run as root](#laravel-forge) |
 | Upsun (Platform.sh) | Yes | [PIE in the build hook](#upsun) |
-| AWS Lambda with Bref | Yes, compiled from source | [A layer or a container image](#aws-lambda-with-bref) |
-| alwaysdata, DreamHost | Yes, if the server's glibc is recent enough | [A line in `php.ini`](#shared-hosting-with-your-own-php-ini) |
+| AWS Lambda with Bref | Yes | [A layer or a container image](#aws-lambda-with-bref) |
+| alwaysdata, DreamHost | Yes | [A line in `php.ini`](#shared-hosting-with-your-own-php-ini) |
 | Heroku, DigitalOcean App Platform, Clever Cloud | Only with a Dockerfile | [Container platforms](#container-platforms) |
 | Laravel Cloud | Not supported by the host | [Details](#where-it-cannot-be-installed) |
 | OVHcloud web hosting, Hostinger web and cloud hosting, hosting.com shared hosting | No | [Alternatives](#where-it-cannot-be-installed) |
@@ -27,17 +27,18 @@ December 2026.
 
 - PHP 8.4 or later, on Linux or macOS. Windows is not supported.
 - For the prebuilt binary: PHP 8.4 or 8.5, on x86_64 or arm64, and on Linux
-  either musl (Alpine) or **glibc 2.35 or later**.
+  either musl (Alpine) or **glibc 2.28 or later**.
 
-`ldd --version` prints the glibc version. Ubuntu 22.04 and Debian 12 are recent
-enough. Debian 11, Amazon Linux 2023 and the RHEL 9 family (AlmaLinux, Rocky
-Linux) are not. There, PIE still downloads the binary, but PHP refuses to load it:
+`ldd --version` prints the glibc version. RHEL 8 (AlmaLinux, Rocky Linux),
+Debian 11, Ubuntu 20.04, Amazon Linux 2023 and newer systems are recent enough.
+Releases before 0.6.3 need glibc 2.35. With an older glibc, PIE still downloads
+the binary, but PHP refuses to load it:
 
 ```text
-version `GLIBC_2.35' not found (required by oxmark.so)
+version `GLIBC_2.28' not found (required by oxmark.so)
 ```
 
-On those systems, [build the extension from source](/php/extension#from-source).
+There, [build the extension from source](/php/extension#from-source).
 
 ## Docker
 
@@ -87,7 +88,7 @@ ignore this, the prebuilt binary does not need them. The last line makes the
 build fail if PHP cannot load the extension.
 
 For reproducible images, pin the version:
-`pie install oxmark/oxmark-php-ext:0.6.2`.
+`pie install oxmark/oxmark-php-ext:0.6.3`.
 
 If Composer runs in another image, such as `composer:2`, that image does not
 have the extension. Pass `--ignore-platform-req=ext-oxmark` to
@@ -179,22 +180,17 @@ commands of your build hook after these.
 
 ## AWS Lambda with Bref
 
-Bref runs on Amazon Linux 2023, whose glibc is too old for the prebuilt
-binary. Compile the extension in Bref's build image:
+Download the prebuilt binary in Bref's build image, and copy it into the
+runtime image:
 
 ```dockerfile
 FROM bref/build-php-84:3 AS oxmark
-# Bref's own libraries break dnf, hence the empty LD_LIBRARY_PATH.
-RUN LD_LIBRARY_PATH= dnf install -y clang-devel gcc make autoconf libtool tar gzip
-RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
-WORKDIR /src
-RUN curl -fsSL https://github.com/oxmark/oxmark-php-ext/archive/refs/tags/v0.6.2.tar.gz \
-    | tar xz --strip-components=1
-RUN . "$HOME/.cargo/env" && phpize && ./configure && make
+RUN curl -fsSL -o /tmp/oxmark.zip https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.3/php_oxmark-v0.6.3_php8.4-x86_64-linux-glibc-nts.zip \
+    && unzip /tmp/oxmark.zip oxmark.so -d /tmp
 RUN echo 'extension=/opt/bref/extensions/oxmark.so' > /tmp/ext-oxmark.ini
 
 FROM bref/php-84:3
-COPY --from=oxmark /src/modules/oxmark.so /opt/bref/extensions/oxmark.so
+COPY --from=oxmark /tmp/oxmark.so /opt/bref/extensions/oxmark.so
 COPY --from=oxmark /tmp/ext-oxmark.ini /opt/bref/etc/php/conf.d/ext-oxmark.ini
 COPY . /var/task
 ENV BREF_RUNTIME=fpm
@@ -205,7 +201,7 @@ This is a [container image](https://bref.sh/docs/deploy/docker) for a web
 application. To deploy a layer instead, start the second stage from `scratch`,
 keep only its first two `COPY` lines, then follow Bref's guide to
 [custom extensions](https://bref.sh/docs/environment/php#custom-extensions).
-On arm64 functions, use Bref's `arm-` images.
+On arm64 functions, use Bref's `arm-` images and the `arm64` file of the release.
 
 ## Shared hosting with your own `php.ini`
 
@@ -221,7 +217,7 @@ Over SSH, check the server first:
 
 ```sh
 uname -m                           # x86_64 or aarch64 (arm64)
-ldd --version | head -n 1          # must be 2.35 or later
+ldd --version | head -n 1          # must be 2.28 or later
 php -v                             # 8.4 or 8.5, NTS or ZTS
 ```
 
@@ -231,8 +227,8 @@ For PHP 8.4 NTS on x86_64:
 
 ```sh
 mkdir -p ~/php-extensions && cd ~/php-extensions
-curl -fsSLO https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.2/php_oxmark-v0.6.2_php8.4-x86_64-linux-glibc-nts.zip
-unzip -o php_oxmark-v0.6.2_php8.4-x86_64-linux-glibc-nts.zip oxmark.so
+curl -fsSLO https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.3/php_oxmark-v0.6.3_php8.4-x86_64-linux-glibc-nts.zip
+unzip -o php_oxmark-v0.6.3_php8.4-x86_64-linux-glibc-nts.zip oxmark.so
 php -d extension="$PWD/oxmark.so" --ri oxmark
 ```
 
