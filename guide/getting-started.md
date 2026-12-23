@@ -75,7 +75,8 @@ $page->frontmatter();        // the YAML front matter as an array
 $page->headings;             // list<Oxmark\Heading>, for a table of contents
 ```
 
-See the [PHP library guide](/php/library) for options.
+See the [PHP library guide](/php/library) for options, and how to use it with
+[Symfony](/php/symfony) or [Laravel](/php/laravel).
 
 ## JavaScript and TypeScript
 
