@@ -184,6 +184,8 @@ export default defineConfig({
           { text: 'Native extension', link: '/php/extension' },
           { text: 'Install on servers and hosts', link: '/php/hosting' },
           { text: 'Custom grammars', link: '/php/grammars' },
+          { text: 'Use with Symfony', link: '/php/symfony' },
+          { text: 'Use with Laravel', link: '/php/laravel' },
         ],
       },
       {

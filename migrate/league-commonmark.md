@@ -46,6 +46,10 @@ $html = $renderer->render($markdown)->html;
 front matter and alerts to GFM. Start with `Preset::Gfm` to keep the output of
 your existing content unchanged.
 
+In a framework, see how to replace the converter of Twig's `markdown_to_html`
+filter in [Symfony](/php/symfony), or what to use instead of `Str::markdown()`
+in [Laravel](/php/laravel).
+
 ## Configuration
 
 | league/commonmark | Oxmark `RenderOptions` |

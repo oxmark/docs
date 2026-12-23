@@ -75,9 +75,9 @@ $page->frontmatter();        // the YAML front matter as an array
 $page->headings;             // list<Oxmark\Heading>, for a table of contents
 ```
 
-See the [PHP library guide](/php/library) for options, and
-[Install on servers and hosts](/php/hosting) for Docker, Laravel Forge and web
-hosts.
+See the [PHP library guide](/php/library) for options, and how to use it with
+[Symfony](/php/symfony) or [Laravel](/php/laravel). For Docker, Laravel Forge
+and web hosts, see [Install on servers and hosts](/php/hosting).
 
 ## JavaScript and TypeScript
 

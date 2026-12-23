@@ -165,6 +165,12 @@ classes as the [Shiki documentation](https://shiki.style/packages/transformers)
 shows. Comark's own `{1,3}` after the language highlights lines without any
 transformer. Inline code is not annotated.
 
+## Frameworks
+
+Oxmark needs no bundle or package to work in a framework. Follow the guide for
+[Symfony](/php/symfony), which also covers Twig alone, or for
+[Laravel](/php/laravel).
+
 ## Styling
 
 The HTML uses the markup of Comark and Shiki, so their stylesheets apply. For
