@@ -182,6 +182,7 @@ export default defineConfig({
         items: [
           { text: 'Composer library', link: '/php/library' },
           { text: 'Native extension', link: '/php/extension' },
+          { text: 'Install on servers and hosts', link: '/php/hosting' },
           { text: 'Custom grammars', link: '/php/grammars' },
         ],
       },

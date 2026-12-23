@@ -22,7 +22,9 @@ Requirements: PHP 8.4 or later, on Linux or macOS.
    php --ri oxmark
    ```
 
-   Other platforms and Docker images: see [the extension page](/php/extension#install).
+   Docker, Laravel Forge and web hosts: see
+   [Install on servers and hosts](/php/hosting). Building from source: see
+   [the extension page](/php/extension#from-source).
 
 2. Add the library:
 
