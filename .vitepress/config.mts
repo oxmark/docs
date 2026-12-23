@@ -183,6 +183,8 @@ export default defineConfig({
           { text: 'Composer library', link: '/php/library' },
           { text: 'Native extension', link: '/php/extension' },
           { text: 'Custom grammars', link: '/php/grammars' },
+          { text: 'Use with Symfony', link: '/php/symfony' },
+          { text: 'Use with Laravel', link: '/php/laravel' },
         ],
       },
       {
