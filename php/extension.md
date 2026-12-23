@@ -21,7 +21,12 @@ php --ri oxmark
 
 Each release ships prebuilt binaries for PHP 8.4 and 8.5, NTS and ZTS, on Linux
 x86_64 and arm64 (glibc and musl) and macOS arm64. PIE downloads the one that
-matches your PHP, so no toolchain is needed.
+matches your PHP, so no toolchain is needed. On Linux with glibc, the binaries
+need glibc 2.35 or later (Ubuntu 22.04, Debian 12).
+
+For Docker, Laravel Forge, Upsun, AWS Lambda and shared hosting, follow
+[Install on servers and hosts](/php/hosting), which also lists the hosts where
+the extension cannot be installed.
 
 ::: info
 Releases before 0.4.0 named their binaries after the bare version
@@ -48,8 +53,7 @@ it.
 
 ### Docker
 
-With the official PHP image, install the build tools, unpack the extension
-source to `/usr/src/php/ext/oxmark`, then run `docker-php-ext-install oxmark`.
+Use PIE in your Dockerfile: see [the Docker steps](/php/hosting#docker).
 
 ## Functions
 
