@@ -156,8 +156,9 @@ The other transformers of `@shikijs/transformers` change the rendering itself:
 | `Transformer::StyleToClass` | `__shiki_` classes instead of inline styles, with their stylesheet in `$page->css` |
 
 `StyleToClass` names each class after its style, so the names are stable. The
-extension remembers the classes for the life of the PHP process, so `$page->css`
-holds every class made so far, a superset of what the page needs.
+extension remembers the classes from one render to the next, so `$page->css` can
+hold classes made earlier in the same PHP process, a superset of what the page
+needs.
 
 The comments are removed, a line holding only a comment is dropped, and the
 `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these

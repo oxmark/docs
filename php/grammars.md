@@ -62,7 +62,8 @@ missing dependencies.
 The loader receives a canonical name and returns one Shiki registration object
 as UTF-8 JSON. It is called only for grammars that a document uses, and their
 missing dependencies. Equivalent catalogs reuse loaded registrations within a
-PHP process. Exceptions from the loader reach the caller.
+PHP process, up to [64 grammars](/php/extension#embedded-grammars-and-themes)
+in releases after 0.6.3. Exceptions from the loader reach the caller.
 
 The names `text`, `txt`, `plain` and `plaintext` are reserved for plain text,
 and names starting with `mermaid` for Mermaid fences.

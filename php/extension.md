@@ -131,8 +131,9 @@ are available (extension 0.5.0 and later), with or without the
 | `style-to-class` | `__shiki_` classes instead of inline styles, their CSS in the `css` entry of the result |
 
 `style-to-class` names each class after its style, so the names are stable. The
-highlighter remembers the classes for the life of the PHP process, so `css`
-holds the rules of every class made so far, a superset of what the page needs.
+highlighter remembers the classes from one render to the next, so `css` can hold
+the rules of classes made earlier in the same PHP process, a superset of what
+the page needs.
 
 ### `oxmark_to_html()`
 
@@ -154,7 +155,10 @@ given. Invalid UTF-8 throws `ValueError`.
 The extension embeds Shiki's grammars (`tm-grammars`, about 250 languages and
 their aliases, 1.3 MB compressed) and the GitHub light and dark themes. A
 grammar is decompressed and compiled the first time a document uses it, then
-reused for the life of the PHP process. Unknown languages render as plain code
+reused by the next renders of the same PHP process. In releases after 0.6.3, a
+process that has loaded more than 64 grammars drops them all after the render
+and starts again, which bounds its memory; the same limit applies to your own
+[catalogs](/php/grammars). Unknown languages render as plain code
 blocks. The grammars keep their upstream licenses, listed in the extension's
 `assets/grammars/shiki-grammars.bin.NOTICE`.
 
