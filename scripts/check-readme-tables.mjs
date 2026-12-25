@@ -1,6 +1,7 @@
 // Checks that the tables this site copies from the libraries' READMEs still
 // match them. A site table is compared with the README table that has the
-// same header row; site tables without one are the site's own and skipped.
+// same header row; site tables without one are the site's own and skipped,
+// except in `copied` pages, where every table must have one.
 // The site may reword a table, so only what goes stale is compared: the
 // number of rows (a new option or case), and every figure (a cell holding
 // only a number, a duration, a speedup or a percentage), row by row.
@@ -15,6 +16,9 @@ const pages = {
   'php/extension.md': ['oxmark-php-ext'],
   'js/index.md': ['oxmark-js'],
 }
+
+// Pages where every table is a copy: one without a README table is an error.
+const copied = new Set(['guide/benchmarks.md'])
 
 const local = process.argv[2]
 
@@ -42,7 +46,10 @@ function tables(markdown) {
   return found
 }
 
-const figure = /^[*\s]*[−+±×]?[\d.,]+\s*(ms|s|MB\/s|KB|×|%)?[*\s]*$/
+const figure = /^[−+±×]?[\d.,]+\s*(ms|s|MB\/s|KB|×|%)?$/
+
+/** A cell without bold and without a trailing note: `**48×**`, `50 ms (oxlight 0.2)`. */
+const plain = (cell = '') => cell.replace(/\*/g, '').replace(/\(.*\)$/, '').trim()
 
 const cells = (row) => row.split('|').slice(1, -1).map((cell) => cell.trim())
 
@@ -58,7 +65,7 @@ function differences(readmeRows, siteRows) {
     const theirs = cells(row)
     const ours = cells(siteRows[i])
     theirs.forEach((cell, column) => {
-      if (column > 0 && figure.test(cell) && cell !== ours[column]) {
+      if (column > 0 && figure.test(plain(cell)) && plain(cell) !== plain(ours[column])) {
         problems.push(`row "${theirs[0]}": README has ${cell}, the site ${ours[column] ?? 'nothing'}`)
       }
     })
@@ -70,17 +77,23 @@ let stale = 0
 const cache = new Map()
 for (const [page, repos] of Object.entries(pages)) {
   const site = tables(await readFile(page, 'utf8'))
+  const unmatched = new Set(copied.has(page) ? site.keys() : [])
   for (const repo of repos) {
     if (!cache.has(repo)) cache.set(repo, tables(await readme(repo)))
     for (const [header, rows] of cache.get(repo)) {
       const ours = site.get(header)
       if (!rows || !ours) continue
+      unmatched.delete(header)
       const problems = differences(rows, ours)
       if (problems.length === 0) continue
       stale++
       console.error(`::error file=${page}::table "${header}" differs from ${repo}'s README`)
       for (const problem of problems) console.error(`  ${problem}`)
     }
+  }
+  for (const header of unmatched) {
+    stale++
+    console.error(`::error file=${page}::table "${header}" has no README table with this header`)
   }
 }
 if (stale) {
