@@ -13,9 +13,11 @@ files as Shiki and produces the same HTML, byte for byte.
 cargo add oxlight
 ```
 
-oxlight builds its own patched copy of [Oniguruma](https://github.com/kkos/oniguruma),
-the regex engine the grammars are written for, so it needs a C compiler but no
-system library.
+oxlight is pure Rust: it needs no C compiler and no system library, and builds
+for WebAssembly as is. Its regex engine is
+[ferroni](https://crates.io/crates/ferroni), a Rust port of
+[Oniguruma](https://github.com/kkos/oniguruma), the engine the grammars are
+written for.
 
 ## Highlight code
 
