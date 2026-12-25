@@ -83,7 +83,7 @@ $data = $page['frontmatter'] === null ? [] : json_decode($page['frontmatter'], t
 | `sanitize`, `tagfilter`, `unwrap` | `bool` | `true` |
 | `dangerous_urls` | `bool` | `false` |
 | `mermaid` | `"svg"`, `"component"` or `"off"` | `"svg"` |
-| `id_prefix` | 1 to 64 ASCII letters, digits, `-` or `_` | derived from the Markdown |
+| `id_prefix` | 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
 | `highlight` | `bool` | `true` |
 | `catalog`, `load_grammar`, `auto_detect` | [Custom grammars](/php/grammars) | none |
 | `transformers` | `list<string>`: [code annotations](#code-annotations) to apply, by their `@shikijs/transformers` name | `[]` |

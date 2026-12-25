@@ -97,7 +97,7 @@ $page = $renderer->render($markdown);
 | `sanitize`, `tagfilter`, `unwrap` | `true` |
 | `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
 | `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
-| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
+| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page: 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
 | `highlight`: highlight code blocks | `true` |
 | `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones ([guide](/php/grammars)) | none |
 | `transformers`: list of `Transformer` cases for [code annotations](#code-annotations) | `[]` |
