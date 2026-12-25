@@ -71,6 +71,8 @@ such. Post-process the HTML, or use `code_to_tokens` and write your own HTML.
 - Token offsets are **UTF-8 byte offsets**, not UTF-16 offsets.
 - A regex that Oniguruma cannot compile never matches, instead of failing the
   whole highlighting.
+- `Transformer::RenderIndentGuides` gives an empty line at most 100 guides, in
+  releases after 0.3.3.
 - Not ported yet: custom transformers, `transformerNotationMap` and
   `transformerCompactLineOptions`, decorations, the `ansi` language, the
   `inline` structure, grammar state across calls, and explanations with theme

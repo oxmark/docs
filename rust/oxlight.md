@@ -87,7 +87,7 @@ Shiki's `defaultColor`, `cssVariablePrefix` and `colorsRendering`.
 | `transformerNotationFocus()` | `Transformer::NotationFocus` | `// [!code focus]` |
 | `transformerNotationErrorLevel()` | `Transformer::NotationErrorLevel` | `// [!code error]`, `warning`, `info` |
 | `transformerRenderWhitespace()` | `Transformer::RenderWhitespace` | spaces and tabs as `.space` / `.tab` spans |
-| `transformerRenderIndentGuides()` | `Transformer::RenderIndentGuides` | indentation as `.indent` spans, `{indent:4}` in `meta` |
+| `transformerRenderIndentGuides()` | `Transformer::RenderIndentGuides` | indentation as `.indent` spans, `{indent:4}` in `meta`; an empty line gets at most 100 guides (after 0.3.3) |
 | `transformerRenderLineNumber()` | `Transformer::RenderLineNumber` | `<span class="line-number">1</span>` in each line |
 | `transformerMetaHighlight()` | `Transformer::MetaHighlight` | `{1,3-5}` in `meta` |
 | `transformerMetaWordHighlight()` | `Transformer::MetaWordHighlight` | `/Hello/` in `meta` |
