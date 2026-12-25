@@ -153,19 +153,12 @@ forgets them. Custom transformers are not supported.
 
 ## Performance
 
-On 454 KB of real-world READMEs, `@oxmark/oxmark` renders **9 times faster
-than Comark** with the same Comark defaults, and 12 times faster with the GFM
-preset. Median of the runs, Node.js 22, 4 vCPU cloud container, 2026-12-12:
-
-| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
-| --- | ---: | ---: | ---: |
-| READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
-| Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
-
-Since 0.2.0, the package highlights with oxlight 0.2 or later, which replaces
-Oniguruma with ferroni: 290 KB of TypeScript in fences takes 83 ms, against
-331 ms for `@comark/plugin-shiki` 0.10 (4 times faster) and 537 ms for the
-0.1.0 package.
+On 455 KB of real-world READMEs, `@oxmark/oxmark` renders **8 times faster
+than Comark** with the same Comark defaults, and more than 9 times faster with
+the GFM preset. Highlighted code renders almost 5 times faster than with
+`@comark/plugin-shiki`. The first call that highlights a language also compiles
+its grammar. See the
+[benchmarks](/guide/benchmarks#npm-package-against-comark).
 
 Comark renders Mermaid on the client with Mermaid itself; `@oxmark/oxmark`
 renders the SVG during the conversion, without a browser.

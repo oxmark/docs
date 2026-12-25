@@ -73,24 +73,20 @@ such as mermaid-cli adds on top.
 
 ## npm package against Comark
 
-`@oxmark/oxmark` runs the same engine in WebAssembly. Node.js 22, median of the
-runs, 2026-12-12.
+`@oxmark/oxmark` runs the same engine in WebAssembly. Package 0.4.0, Node.js 22,
+median of 9 alternated rounds, 2026-12-25. Comark is `@comark/html`, with
+`@comark/plugin-shiki` for the TypeScript.
 
-| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
+| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 |
 | --- | ---: | ---: | ---: |
-| READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
-| Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
+| READMEs, 455 KB | 20.8 ms | 17.7 ms | 170 ms |
+| Short document (114 bytes) ×1000 | 11.1 ms | 10.7 ms | 104 ms |
+| 290 KB of TypeScript in fences, `github-light` and `github-dark` | 90 ms | | 440 ms |
 
-That is 9 times faster than Comark with the same defaults. For highlighting,
-290 KB of TypeScript in fences with two themes:
-
-| Input | oxmark, oxlight 0.1 (package 0.1.0) | oxmark, oxlight 0.2 | Comark 0.10 + `@comark/plugin-shiki` |
-| --- | ---: | ---: | ---: |
-| 290 KB of TypeScript, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
-
-Package 0.1.0 ran Oniguruma compiled to WebAssembly and was 1.6 times slower
-than Shiki. Since 0.2.0, the package highlights with oxlight 0.2 or later:
-6.5 times faster than before, and 4 times faster than Shiki.
+With the same defaults, that is 8 times faster than Comark on READMEs, 9 times
+on the short document and almost 5 times on highlighted code. The first call in
+a process also loads and compiles the grammar: about 440 ms on the TypeScript
+file.
 
 [Method and commands](https://github.com/oxmark/oxmark-js#performance)
 
