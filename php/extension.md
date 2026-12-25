@@ -19,8 +19,8 @@ pie install oxmark/oxmark-php-ext
 php --ri oxmark
 ```
 
-Each release ships prebuilt binaries for PHP 8.4 and 8.5, NTS and ZTS, on Linux
-x86_64 and arm64 (glibc and musl) and macOS arm64. PIE downloads the one that
+Each release ships prebuilt binaries for PHP 8.4 and 8.5 (and 8.6 in releases
+after 0.6.3), NTS and ZTS, on Linux x86_64 and arm64 (glibc and musl) and macOS arm64. PIE downloads the one that
 matches your PHP, so no toolchain is needed. On Linux with glibc, the binaries
 need glibc 2.28 or later (RHEL 8, Debian 11, Ubuntu 20.04, Amazon Linux 2023).
 

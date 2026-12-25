@@ -26,7 +26,8 @@ December 2026.
 ## What the server needs
 
 - PHP 8.4 or later, on Linux or macOS. Windows is not supported.
-- For the prebuilt binary: PHP 8.4 or 8.5, on x86_64 or arm64, and on Linux
+- For the prebuilt binary: PHP 8.4 or 8.5 (or 8.6 with a release after 0.6.3),
+  on x86_64 or arm64, and on Linux
   either musl (Alpine) or **glibc 2.28 or later**.
 
 `ldd --version` prints the glibc version. RHEL 8 (AlmaLinux, Rocky Linux),
