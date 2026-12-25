@@ -57,6 +57,12 @@ toHtml(markdown, { highlighter });
 The same code runs in Node.js, where `init()` does nothing and
 `loadBundledHighlighter()` returns the shared highlighter.
 
+## In a bundled server
+
+When you bundle a Node.js server, keep `@oxmark/oxmark` external (esbuild:
+`--external:@oxmark/oxmark`): at run time it reads its `.wasm` file and its
+grammars from the package's directory, and esbuild and Rollup do not copy them.
+
 ## Options
 
 | Option | Values | Default |
