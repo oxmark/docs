@@ -26,7 +26,8 @@ December 2026.
 ## What the server needs
 
 - PHP 8.4 or later, on Linux or macOS. Windows is not supported.
-- For the prebuilt binary: PHP 8.4 or 8.5, on x86_64 or arm64, and on Linux
+- For the prebuilt binary: PHP 8.4 or 8.5 (or 8.6 since 0.6.4),
+  on x86_64 or arm64, and on Linux
   either musl (Alpine) or **glibc 2.28 or later**.
 
 `ldd --version` prints the glibc version. RHEL 8 (AlmaLinux, Rocky Linux),
@@ -88,7 +89,7 @@ ignore this, the prebuilt binary does not need them. The last line makes the
 build fail if PHP cannot load the extension.
 
 For reproducible images, pin the version:
-`pie install oxmark/oxmark-php-ext:0.6.3`.
+`pie install oxmark/oxmark-php-ext:0.6.4`.
 
 If Composer runs in another image, such as `composer:2`, that image does not
 have the extension. Pass `--ignore-platform-req=ext-oxmark` to
@@ -185,7 +186,7 @@ runtime image:
 
 ```dockerfile
 FROM bref/build-php-84:3 AS oxmark
-RUN curl -fsSL -o /tmp/oxmark.zip https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.3/php_oxmark-v0.6.3_php8.4-x86_64-linux-glibc-nts.zip \
+RUN curl -fsSL -o /tmp/oxmark.zip https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.4/php_oxmark-v0.6.4_php8.4-x86_64-linux-glibc-nts.zip \
     && unzip /tmp/oxmark.zip oxmark.so -d /tmp
 RUN echo 'extension=/opt/bref/extensions/oxmark.so' > /tmp/ext-oxmark.ini
 
@@ -227,8 +228,8 @@ For PHP 8.4 NTS on x86_64:
 
 ```sh
 mkdir -p ~/php-extensions && cd ~/php-extensions
-curl -fsSLO https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.3/php_oxmark-v0.6.3_php8.4-x86_64-linux-glibc-nts.zip
-unzip -o php_oxmark-v0.6.3_php8.4-x86_64-linux-glibc-nts.zip oxmark.so
+curl -fsSLO https://github.com/oxmark/oxmark-php-ext/releases/download/v0.6.4/php_oxmark-v0.6.4_php8.4-x86_64-linux-glibc-nts.zip
+unzip -o php_oxmark-v0.6.4_php8.4-x86_64-linux-glibc-nts.zip oxmark.so
 php -d extension="$PWD/oxmark.so" --ri oxmark
 ```
 

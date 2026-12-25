@@ -17,7 +17,7 @@ Default options on both sides: oxmark 0.4 with oxlight 0.2 against Comark
 0.10 (`@comark/html`, `@comark/plugin-shiki`) on Node 22, median of three
 alternated sessions, 2026-12-12.
 
-| Input | oxmark | Comark 0.10 | Speedup |
+| Input | oxmark 0.4 | Comark 0.10 | Speedup |
 | --- | ---: | ---: | ---: |
 | 214 real-world READMEs, 899 KB | 10.7 ms | 164 ms | **15×** |
 | Short document (143 bytes), rendered 1,000 times | 3.0 ms | 66 ms | **22×** |
@@ -38,7 +38,7 @@ it emits events and has no syntax tree, components or sanitizer.
 Same grammars and themes, so the same work and the same HTML. oxlight 0.2.0
 against Shiki 4.6 on Node 22, best of 15 runs, 2026-12-11.
 
-| Input | oxlight 0.2.0 | Shiki 4.6 | Speedup |
+| Input | oxlight 0.2.0 | Shiki 4.6, Node 22 | Speedup |
 | --- | ---: | ---: | ---: |
 | Rust, 267 KB, `github-dark` | 42 ms | 371 ms | **8.8×** |
 | Rust, 267 KB, `github-light` and `github-dark` | 60 ms | 780 ms | **13×** |
@@ -59,7 +59,7 @@ renders after 3 warm-up renders, two alternated sessions averaged,
 2026-12-12. The Mermaid column does not count the browser start that a tool
 such as mermaid-cli adds on top.
 
-| Diagram | oxmaid | Mermaid 12.4.1 | Speedup |
+| Diagram | oxmaid (main) | Mermaid 12.4.1 in Chromium | Speedup |
 | --- | ---: | ---: | ---: |
 | Flowchart (`basic.mmd`) | 1.04 ms | 50.1 ms | **48×** |
 | Class diagram (`class.mmd`) | 1.33 ms | 96.8 ms | **73×** |
@@ -73,24 +73,20 @@ such as mermaid-cli adds on top.
 
 ## npm package against Comark
 
-`@oxmark/oxmark` runs the same engine in WebAssembly. Node.js 22, median of the
-runs, 2026-12-12.
+`@oxmark/oxmark` runs the same engine in WebAssembly. Package 0.4.0, Node.js 22,
+median of 9 alternated rounds, 2026-12-25. Comark is `@comark/html`, with
+`@comark/plugin-shiki` for the TypeScript.
 
-| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 (`@comark/html`) |
+| Input | oxmark, Comark defaults | oxmark, GFM preset | Comark 0.10 |
 | --- | ---: | ---: | ---: |
-| READMEs, 454 KB | 15.2 ms | 11.4 ms | 136 ms |
-| Short document (114 bytes) ×1000 | 7.9 ms | 8.0 ms | 60 ms |
+| READMEs, 455 KB | 20.8 ms | 17.7 ms | 170 ms |
+| Short document (114 bytes) ×1000 | 11.1 ms | 10.7 ms | 104 ms |
+| 290 KB of TypeScript in fences, `github-light` and `github-dark` | 90 ms | | 440 ms |
 
-That is 9 times faster than Comark with the same defaults. For highlighting,
-290 KB of TypeScript in fences with two themes:
-
-| Input | oxmark, oxlight 0.1 (package 0.1.0) | oxmark, oxlight 0.2 | Comark 0.10 + `@comark/plugin-shiki` |
-| --- | ---: | ---: | ---: |
-| 290 KB of TypeScript, `github-light` and `github-dark` | 537 ms | 83 ms | 331 ms |
-
-Package 0.1.0 ran Oniguruma compiled to WebAssembly and was 1.6 times slower
-than Shiki. Since 0.2.0, the package highlights with oxlight 0.2 or later:
-6.5 times faster than before, and 4 times faster than Shiki.
+With the same defaults, that is 8 times faster than Comark on READMEs, 9 times
+on the short document and almost 5 times on highlighted code. The first call in
+a process also loads and compiles the grammar: about 440 ms on the TypeScript
+file.
 
 [Method and commands](https://github.com/oxmark/oxmark-js#performance)
 
@@ -99,7 +95,7 @@ than Shiki. Since 0.2.0, the package highlights with oxlight 0.2 or later:
 Extension 0.4.0, PHP 8.3 with OPcache and the tracing JIT on for every engine,
 median of the runs, 2026-12-12.
 
-| Input | oxmark, GFM | oxmark, Comark defaults | league/commonmark 2.10, GFM | league/commonmark 2.10, CommonMark | Parsedown 1.8 |
+| Input | oxmark, GFM preset | oxmark, Comark defaults | league/commonmark 2.10, GFM | league/commonmark 2.10, CommonMark | Parsedown 1.8 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 214 READMEs, 899 KB | 9.7 ms | 11.8 ms | 285 ms | 253 ms | 75 ms |
 | Short document (143 bytes) ×1000 | 3.7 ms | 4.2 ms | 207 ms | 193 ms | 30 ms |

@@ -48,7 +48,7 @@ features:
       width: 40
       height: 40
     title: oxmaid
-    details: A port of Mermaid 12.4 that writes SVG without a browser. Over 1,900 of Mermaid's own test cases give the same SVG, 30 to 73 times faster.
+    details: A port of Mermaid 12.4 that writes SVG without a browser. Over 2,300 of Mermaid's own test cases give the same SVG, 30 to 73 times faster.
     link: /rust/oxmaid
     linkText: Read the guide
   - icon:

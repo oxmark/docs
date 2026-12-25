@@ -13,9 +13,11 @@ files as Shiki and produces the same HTML, byte for byte.
 cargo add oxlight
 ```
 
-oxlight builds its own patched copy of [Oniguruma](https://github.com/kkos/oniguruma),
-the regex engine the grammars are written for, so it needs a C compiler but no
-system library.
+oxlight is pure Rust: it needs no C compiler and no system library, and builds
+for WebAssembly as is. Its regex engine is
+[ferroni](https://crates.io/crates/ferroni), a Rust port of
+[Oniguruma](https://github.com/kkos/oniguruma), the engine the grammars are
+written for.
 
 ## Highlight code
 
@@ -85,7 +87,7 @@ Shiki's `defaultColor`, `cssVariablePrefix` and `colorsRendering`.
 | `transformerNotationFocus()` | `Transformer::NotationFocus` | `// [!code focus]` |
 | `transformerNotationErrorLevel()` | `Transformer::NotationErrorLevel` | `// [!code error]`, `warning`, `info` |
 | `transformerRenderWhitespace()` | `Transformer::RenderWhitespace` | spaces and tabs as `.space` / `.tab` spans |
-| `transformerRenderIndentGuides()` | `Transformer::RenderIndentGuides` | indentation as `.indent` spans, `{indent:4}` in `meta` |
+| `transformerRenderIndentGuides()` | `Transformer::RenderIndentGuides` | indentation as `.indent` spans, `{indent:4}` in `meta`; an empty line gets at most 100 guides (after 0.3.3) |
 | `transformerRenderLineNumber()` | `Transformer::RenderLineNumber` | `<span class="line-number">1</span>` in each line |
 | `transformerMetaHighlight()` | `Transformer::MetaHighlight` | `{1,3-5}` in `meta` |
 | `transformerMetaWordHighlight()` | `Transformer::MetaWordHighlight` | `/Hello/` in `meta` |

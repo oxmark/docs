@@ -19,9 +19,9 @@ pie install oxmark/oxmark-php-ext
 php --ri oxmark
 ```
 
-Each release ships prebuilt binaries for PHP 8.4 and 8.5, NTS and ZTS, on Linux
-x86_64 and arm64 (glibc and musl) and macOS arm64. PIE downloads the one that
-matches your PHP, so no toolchain is needed. On Linux with glibc, the binaries
+Each release ships prebuilt binaries for PHP 8.4 and 8.5 (and 8.6 since 0.6.4),
+NTS and ZTS, on Linux x86_64 and arm64 (glibc and musl) and macOS arm64. PIE
+downloads the one that matches your PHP, so no toolchain is needed. On Linux with glibc, the binaries
 need glibc 2.28 or later (RHEL 8, Debian 11, Ubuntu 20.04, Amazon Linux 2023).
 
 For Docker, Laravel Forge, Upsun, AWS Lambda and shared hosting, follow
@@ -83,7 +83,7 @@ $data = $page['frontmatter'] === null ? [] : json_decode($page['frontmatter'], t
 | `sanitize`, `tagfilter`, `unwrap` | `bool` | `true` |
 | `dangerous_urls` | `bool` | `false` |
 | `mermaid` | `"svg"`, `"component"` or `"off"` | `"svg"` |
-| `id_prefix` | 1 to 64 ASCII letters, digits, `-` or `_` | derived from the Markdown |
+| `id_prefix` | 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
 | `highlight` | `bool` | `true` |
 | `catalog`, `load_grammar`, `auto_detect` | [Custom grammars](/php/grammars) | none |
 | `transformers` | `list<string>`: [code annotations](#code-annotations) to apply, by their `@shikijs/transformers` name | `[]` |
@@ -131,8 +131,9 @@ are available (extension 0.5.0 and later), with or without the
 | `style-to-class` | `__shiki_` classes instead of inline styles, their CSS in the `css` entry of the result |
 
 `style-to-class` names each class after its style, so the names are stable. The
-highlighter remembers the classes for the life of the PHP process, so `css`
-holds the rules of every class made so far, a superset of what the page needs.
+highlighter remembers the classes from one render to the next, so `css` can hold
+the rules of classes made earlier in the same PHP process, a superset of what
+the page needs.
 
 ### `oxmark_to_html()`
 
@@ -154,7 +155,10 @@ given. Invalid UTF-8 throws `ValueError`.
 The extension embeds Shiki's grammars (`tm-grammars`, about 250 languages and
 their aliases, 1.3 MB compressed) and the GitHub light and dark themes. A
 grammar is decompressed and compiled the first time a document uses it, then
-reused for the life of the PHP process. Unknown languages render as plain code
+reused by the next renders of the same PHP process. Since 0.6.4, a
+process that has loaded more than 64 grammars drops them all after the render
+and starts again, which bounds its memory; the same limit applies to your own
+[catalogs](/php/grammars). Unknown languages render as plain code
 blocks. The grammars keep their upstream licenses, listed in the extension's
 `assets/grammars/shiki-grammars.bin.NOTICE`.
 

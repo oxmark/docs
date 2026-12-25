@@ -13,8 +13,8 @@ renders it to HTML, with the same syntax and the same HTML as Comark.
 - **GFM**: tables, strikethrough, task lists, extended autolinks and the raw
   HTML tag filter, on by default and each one can be turned off.
 - **Comark**: block and inline components, spans, attributes, YAML frontmatter,
-  GFM alerts, raw HTML parsed into elements, heading ids and footnotes. 259 of
-  Comark's 260 runnable SPEC examples pass; the last one is a
+  GFM alerts, raw HTML parsed into elements, heading ids and footnotes. 270 of
+  Comark's 271 runnable SPEC examples pass; the last one is a
   [deliberate difference](/migrate/comark#differences).
 - **Safe HTML** by default for untrusted input ([security](/rust/security)).
 - Optional **code highlighting** (oxlight) and **Mermaid diagrams** (oxmaid)
@@ -113,10 +113,9 @@ The document also gives the data a page needs around the HTML:
 
 ## WebAssembly
 
-The core and the `mermaid` feature compile for `wasm32-unknown-unknown` and
-`wasm32-wasip1`. The `highlight` feature needs Oniguruma, a C library: the
-[npm package](/js/) builds it for `wasm32-unknown-unknown` with the few C
-library functions it needs, and ships all three cores in one module.
+The core and the `highlight` and `mermaid` features compile for
+`wasm32-unknown-unknown` and `wasm32-wasip1`, without a C compiler. For
+JavaScript, the [npm package](/js/) ships all three cores in one module.
 
 ## API reference
 

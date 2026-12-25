@@ -84,7 +84,9 @@ league/commonmark renders with its GitHub extension.
 ## Use the renderer in PHP
 
 The filter returns only the HTML. To read the front matter or build a table of
-contents, inject the `Renderer` service declared above:
+contents, inject the `Renderer` service declared above. Do the same for
+`Transformer::StyleToClass`: the filter drops its stylesheet, which the renderer
+returns in `$page->css`.
 
 ```php
 use Oxmark\Renderer;

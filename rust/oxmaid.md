@@ -82,7 +82,11 @@ recorded from Mermaid's grid corpus.
   `max_edges` (500): like Mermaid, rendering refuses larger input with
   `ErrorKind::LimitExceeded`. oxmaid applies the edge limit to every graph-like
   diagram, not only flowcharts, so untrusted input cannot make layout run for
-  minutes. Raise the limits for trusted input;
+  minutes. After 0.7.0, it also counts what costs its layout as much as an edge:
+  each mindmap node, each Sankey link, each architecture node and each pair of
+  Venn sets (32 sets at most). Swimlane links count once, as in Mermaid, but 500
+  dense ones take most of a minute: lower `max_edges` before rendering untrusted
+  swimlanes. Raise the limits for trusted input;
 - font, spacing, padding and color overrides, which apply to classic
   flowcharts.
 
@@ -99,7 +103,8 @@ let svg = oxmaid::render_with("pie\n\"a\": 1", &options)?;
 
 With these options, only `id_prefix`, the limits and `now` (the instant that
 Gantt charts take as today) apply. Fonts and colors come from the diagram's own
-configuration. The edge limit is 5,000, as in Mermaid 13.
+configuration. The edge limit is 5,000, as in Mermaid 13; after 0.7.0,
+a pair of Venn sets counts as ten edges.
 
 The renderer is behind the `mermaid13` Cargo feature, on by default. It adds
 several megabytes to a binary, so leave it out where size matters, such as in

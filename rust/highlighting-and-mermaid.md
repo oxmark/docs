@@ -41,6 +41,11 @@ Load the languages and themes once and share the `Highlighter` between
 documents and threads; grammars are compiled on first use. To embed every Shiki
 grammar in your binary, see [grammars and themes](/rust/oxlight-grammars).
 
+When a document holds 8 KB of highlighted code or more, its code blocks are
+highlighted on several threads (up to 8). A server that already renders
+documents in parallel can turn this off with `.parallel(false)` (oxmark 0.7 and
+later), so that requests do not compete for the same cores.
+
 `Highlight` mirrors Comark's options: `light` and `dark` themes (Comark's
 defaults, `material-theme-lighter` and `material-theme-palenight`, when none is
 set), `inline_code` and `pre_styles`. A block whose language is not loaded keeps
@@ -53,7 +58,7 @@ only load themes you trust.
 
 ### Code annotations
 
-`Highlight::transformers` applies the line transformers of
+`Highlight::transformers` applies the transformers of
 `@shikijs/transformers` to code blocks, like Comark's `transformers` option.
 They are off by default, as in Comark:
 
@@ -78,8 +83,11 @@ and Shiki's classes go on the lines (`diff add`, `highlighted`, `focused`,
 Comark's own `{1,3-5}` keeps working on top of the transformers. Inline code is
 not transformed, as in Comark.
 
-Not ported: custom transformers, the other transformers of
-`@shikijs/transformers`, and the `ts-type` and `vue-html` inline grammar
+The other transformers, such as line numbers and visible whitespace, work the
+same way: see the [full list](/rust/oxlight#transformers).
+
+Not ported: custom transformers, `transformerNotationMap`,
+`transformerCompactLineOptions`, and the `ts-type` and `vue-html` inline grammar
 contexts.
 
 ## Mermaid diagrams

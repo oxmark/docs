@@ -97,7 +97,7 @@ $page = $renderer->render($markdown);
 | `sanitize`, `tagfilter`, `unwrap` | `true` |
 | `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
 | `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
-| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
+| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page: 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter | derived from the Markdown |
 | `highlight`: highlight code blocks | `true` |
 | `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones ([guide](/php/grammars)) | none |
 | `transformers`: list of `Transformer` cases for [code annotations](#code-annotations) | `[]` |
@@ -156,8 +156,9 @@ The other transformers of `@shikijs/transformers` change the rendering itself:
 | `Transformer::StyleToClass` | `__shiki_` classes instead of inline styles, with their stylesheet in `$page->css` |
 
 `StyleToClass` names each class after its style, so the names are stable. The
-extension remembers the classes for the life of the PHP process, so `$page->css`
-holds every class made so far, a superset of what the page needs.
+extension remembers the classes from one render to the next, so `$page->css` can
+hold classes made earlier in the same PHP process, a superset of what the page
+needs.
 
 The comments are removed, a line holding only a comment is dropped, and the
 `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these
