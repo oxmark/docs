@@ -53,32 +53,15 @@ let html = highlighter.code_to_html(
 | `codeToTokens(code, options)` | `code_to_tokens(code, &options)` |
 | `bundledLanguages` | `Highlighter::with_bundled_grammars(pack)` |
 
-## Options
+## Options and transformers
 
-| Shiki | oxlight |
-| --- | --- |
-| `lang`, `theme` | `HighlightOptions::new(lang, theme)` |
-| `themes: { light, dark }`, `defaultColor`, `cssVariablePrefix`, `colorsRendering` | `HighlightOptions::with_themes(lang, [("light", ..), ("dark", ..)])`, `ThemeSelection::Multiple` |
-| `colorReplacements` | `color_replacements` |
-| `tokenizeMaxLineLength`, `tokenizeTimeLimit` | `tokenize_max_line_length`, `tokenize_time_limit` |
-| `mergeWhitespaces`, `mergeSameStyleTokens` | `merge_whitespaces`, `merge_same_style_tokens` |
-| `tabindex`, `rootStyle` | `tabindex`, `root_style` |
-| `includeExplanation: 'scopeName'` | `include_scopes` |
-| `meta: { __raw }` | `meta` |
+`HighlightOptions` has the same options as Shiki, in snake case: see the
+[option table](/rust/oxlight#options).
 
-## Transformers
-
-The line transformers of `@shikijs/transformers` are built in, and also
-available through oxmark (`Highlight::transformers`) and PHP
-(`transformers` option of the library and the extension):
-
-| Shiki | oxlight |
-| --- | --- |
-| `transformerNotationDiff()` | `Transformer::NotationDiff` |
-| `transformerNotationHighlight()` | `Transformer::NotationHighlight` |
-| `transformerNotationFocus()` | `Transformer::NotationFocus` |
-| `transformerNotationErrorLevel()` | `Transformer::NotationErrorLevel` |
-| `transformerMetaHighlight()` | `Transformer::MetaHighlight` |
+The transformers of `@shikijs/transformers` are built in as `Transformer` cases:
+see the [transformer table](/rust/oxlight#transformers). They are also available
+through oxmark (`Highlight::transformers`), and with the `transformers` option
+in [PHP](/php/library#code-annotations) and [JavaScript](/js/#transformers).
 
 Custom transformers (functions that edit the HAST tree) cannot be ported as
 such. Post-process the HTML, or use `code_to_tokens` and write your own HTML.
@@ -88,10 +71,10 @@ such. Post-process the HTML, or use `code_to_tokens` and write your own HTML.
 - Token offsets are **UTF-8 byte offsets**, not UTF-16 offsets.
 - A regex that Oniguruma cannot compile never matches, instead of failing the
   whole highlighting.
-- Not ported yet: custom transformers, the word-highlight and rendering
-  transformers of `@shikijs/transformers`, decorations, the `ansi` language,
-  the `inline` structure, grammar state across calls, and explanations with
-  theme settings.
+- Not ported yet: custom transformers, `transformerNotationMap` and
+  `transformerCompactLineOptions`, decorations, the `ansi` language, the
+  `inline` structure, grammar state across calls, and explanations with theme
+  settings.
 
 ## What you gain
 

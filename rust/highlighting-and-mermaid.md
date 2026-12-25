@@ -53,7 +53,7 @@ only load themes you trust.
 
 ### Code annotations
 
-`Highlight::transformers` applies the line transformers of
+`Highlight::transformers` applies the transformers of
 `@shikijs/transformers` to code blocks, like Comark's `transformers` option.
 They are off by default, as in Comark:
 
@@ -78,8 +78,11 @@ and Shiki's classes go on the lines (`diff add`, `highlighted`, `focused`,
 Comark's own `{1,3-5}` keeps working on top of the transformers. Inline code is
 not transformed, as in Comark.
 
-Not ported: custom transformers, the other transformers of
-`@shikijs/transformers`, and the `ts-type` and `vue-html` inline grammar
+The other transformers, such as line numbers and visible whitespace, work the
+same way: see the [full list](/rust/oxlight#transformers).
+
+Not ported: custom transformers, `transformerNotationMap`,
+`transformerCompactLineOptions`, and the `ts-type` and `vue-html` inline grammar
 contexts.
 
 ## Mermaid diagrams
