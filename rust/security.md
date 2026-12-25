@@ -36,3 +36,5 @@ they appear in the theme files, so only load themes you trust. Mermaid SVG from
 oxmaid escapes text and attributes and filters styles, so it is safe to inline.
 oxmaid also refuses sources above 50,000 characters and diagrams with more than
 500 edges by default, so untrusted input cannot make layout run for minutes.
+Dense swimlanes can still take most of a minute: lower
+[`max_edges`](/rust/oxmaid#options) if that is too slow for you.
