@@ -13,8 +13,8 @@ renders it to HTML, with the same syntax and the same HTML as Comark.
 - **GFM**: tables, strikethrough, task lists, extended autolinks and the raw
   HTML tag filter, on by default and each one can be turned off.
 - **Comark**: block and inline components, spans, attributes, YAML frontmatter,
-  GFM alerts, raw HTML parsed into elements, heading ids and footnotes. 259 of
-  Comark's 260 runnable SPEC examples pass; the last one is a
+  GFM alerts, raw HTML parsed into elements, heading ids and footnotes. 270 of
+  Comark's 271 runnable SPEC examples pass; the last one is a
   [deliberate difference](/migrate/comark#differences).
 - **Safe HTML** by default for untrusted input ([security](/rust/security)).
 - Optional **code highlighting** (oxlight) and **Mermaid diagrams** (oxmaid)

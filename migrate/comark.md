@@ -80,7 +80,7 @@ default.
 
 ## Differences
 
-oxmark passes 259 of Comark's 260 runnable SPEC examples. The differences are
+oxmark passes 270 of Comark's 271 runnable SPEC examples. The differences are
 deliberate:
 
 - Components and HTML elements that can run code or load content (`script`,
