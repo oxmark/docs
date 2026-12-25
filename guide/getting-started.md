@@ -52,7 +52,8 @@ Continue with the [oxmark](/rust/oxmark), [oxlight](/rust/oxlight) and
 
 The PHP library needs the native extension. Install the extension with
 [PIE](https://github.com/php/pie), which downloads a prebuilt binary for PHP
-8.4 and 8.5 (8.6 after extension 0.6.3) on Linux (x86_64, arm64, glibc and musl) and macOS (arm64):
+8.4 and 8.5 (and 8.6 since extension 0.6.4) on Linux (x86_64, arm64, glibc
+and musl) and macOS (arm64):
 
 ```sh
 pie install oxmark/oxmark-php-ext
