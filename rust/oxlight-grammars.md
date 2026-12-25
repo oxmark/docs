@@ -39,8 +39,9 @@ grammars, embedded in your binary:
 oxlight = { version = "0.3", features = ["bundled-grammars"] }
 ```
 
-Generate the pack from an oxlight checkout. It uses `tm-grammars` 1.32.22 with
-Shiki 4.6.1's rules for language ids, aliases and dependencies:
+Generate the pack from an oxlight checkout. It uses `tm-grammars` with Shiki's
+rules for language ids, aliases and dependencies, at the versions given in
+[oxlight's README](https://github.com/oxmark/oxlight#embedding-shiki-grammars-in-a-binary):
 
 ```sh
 cd scripts/fixtures
