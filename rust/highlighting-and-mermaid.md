@@ -41,6 +41,11 @@ Load the languages and themes once and share the `Highlighter` between
 documents and threads; grammars are compiled on first use. To embed every Shiki
 grammar in your binary, see [grammars and themes](/rust/oxlight-grammars).
 
+When a document holds 8 KB of highlighted code or more, its code blocks are
+highlighted on several threads (up to 8). A server that already renders
+documents in parallel can turn this off with `.parallel(false)` (oxmark 0.7 and
+later), so that requests do not compete for the same cores.
+
 `Highlight` mirrors Comark's options: `light` and `dark` themes (Comark's
 defaults, `material-theme-lighter` and `material-theme-palenight`, when none is
 set), `inline_code` and `pre_styles`. A block whose language is not loaded keeps
