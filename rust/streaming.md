@@ -6,11 +6,10 @@ description: "Render Markdown incrementally as an AI model streams it, with temp
 # Streaming AI output
 
 Chat interfaces show Markdown while a model is still writing it. Rendering the
-partial text from scratch at every chunk is slow, and shows broken markup:
-`Hello **wor` is not bold yet.
+partial text as it stands shows broken markup: `Hello **wor` is not bold yet.
 
-`oxmark::StreamParser` handles both. Feed it decoded UTF-8 text as it arrives,
-and render a preview when the interface is ready to update:
+`oxmark::StreamParser` closes that markup for you. Feed it decoded UTF-8 text as
+it arrives, and render a preview [at a fixed pace](#how-often-to-preview):
 
 ```rust
 use oxmark::{render_html, HtmlOptions, StreamParser};
@@ -42,6 +41,12 @@ same options.
 Replace the previous HTML with each preview. Later text can change earlier
 output, for example when a link reference definition arrives at the end.
 
-oxmark keeps the parsed block state between chunks and caches the inline
-results of closed blocks. Each preview still builds a document and runs the
-document-wide steps needed for heading ids, footnotes and HTML.
+## How often to preview
+
+Do not render a preview for every token. oxmark keeps the parsed block state
+between chunks, but each preview still builds a whole document, so it costs
+about as much as parsing all the text received so far. With a preview per
+token, an answer twice as long takes four times as long to stream.
+
+Call `push()` for every chunk, and `preview()` once per animation frame or every
+50 to 100 ms, only when text arrived since the last one.
