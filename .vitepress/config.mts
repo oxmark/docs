@@ -107,7 +107,7 @@ export default defineConfig({
     logo: { light: '/logo.svg', dark: '/logo-dark.svg', alt: 'Oxmark' },
 
     nav: [
-      { text: 'Guide', link: '/guide/what-is-oxmark', activeMatch: '/guide/' },
+      { text: 'Guide', link: '/guide/', activeMatch: '/guide/' },
       {
         text: 'Libraries',
         items: [
@@ -132,7 +132,7 @@ export default defineConfig({
           },
         ],
       },
-      { text: 'Migrate', link: '/migrate/comark', activeMatch: '/migrate/' },
+      { text: 'Migrate', link: '/migrate/', activeMatch: '/migrate/' },
       { text: 'Benchmarks', link: '/guide/benchmarks' },
       {
         text: 'API reference',
@@ -147,6 +147,7 @@ export default defineConfig({
     sidebar: [
       {
         text: 'Introduction',
+        link: '/guide/',
         items: [
           { text: 'What is Oxmark?', link: '/guide/what-is-oxmark' },
           { text: 'Getting started', link: '/guide/getting-started' },
@@ -179,6 +180,7 @@ export default defineConfig({
       },
       {
         text: 'PHP',
+        link: '/php/',
         items: [
           { text: 'Composer library', link: '/php/library' },
           { text: 'Native extension', link: '/php/extension' },
@@ -194,6 +196,7 @@ export default defineConfig({
       },
       {
         text: 'Migrate',
+        link: '/migrate/',
         items: [
           { text: 'From Comark', link: '/migrate/comark' },
           { text: 'From Shiki', link: '/migrate/shiki' },

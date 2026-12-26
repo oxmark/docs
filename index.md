@@ -21,7 +21,7 @@ hero:
       link: /guide/what-is-oxmark
     - theme: alt
       text: Migrate
-      link: /migrate/comark
+      link: /migrate/
 
 features:
   - icon:
@@ -76,6 +76,6 @@ features:
       height: 40
     title: Drop-in migration
     details: Same syntax, same output, same options. Step-by-step guides for Comark, Shiki, Mermaid, league/commonmark and Parsedown.
-    link: /migrate/comark
+    link: /migrate/
     linkText: Migration guides
 ---

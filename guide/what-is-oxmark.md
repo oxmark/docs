@@ -53,7 +53,8 @@ Oxmark gives the same output from a native library:
 ## Where to go next
 
 - [Getting started](/guide/getting-started): install the library for your language.
-- [Migrate](/migrate/comark): move an existing project from Comark, Shiki,
+- Every guide for [Rust](/rust/), [PHP](/php/) and [JavaScript](/js/).
+- [Migrate](/migrate/): move an existing project from Comark, Shiki,
   Mermaid, league/commonmark or Parsedown.
 - API reference: [oxmark](https://docs.rs/oxmark), [oxlight](https://docs.rs/oxlight)
   and [oxmaid](https://docs.rs/oxmaid) on docs.rs.
