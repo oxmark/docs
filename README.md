@@ -12,7 +12,7 @@ The documentation site of the Oxmark libraries: [oxmark](https://github.com/oxma
 [library](https://github.com/oxmark/oxmark-php), and the npm package
 [`@oxmark/oxmark`](https://github.com/oxmark/oxmark-js).
 
-Published at <https://oxmark.cigalis.fr>. Built with
+Published at <https://oxmark.org>. Built with
 [VitePress](https://vitepress.dev) and deployed to GitHub Pages by
 `.github/workflows/deploy.yml` on every push to `main`.
 

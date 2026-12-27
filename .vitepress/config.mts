@@ -2,7 +2,7 @@ import { defineConfig, type HeadConfig } from 'vitepress'
 import llmstxt from 'vitepress-plugin-llms'
 
 const github = 'https://github.com/oxmark'
-const hostname = 'https://oxmark.cigalis.fr'
+const hostname = 'https://oxmark.org'
 const siteDescription =
   'Fast Rust ports of Comark, Shiki and Mermaid: Markdown to HTML, syntax highlighting and diagrams to SVG, for Rust, PHP and JavaScript.'
 const ogImage = `${hostname}/og-image.png`
