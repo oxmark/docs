@@ -1,5 +1,6 @@
 import { defineConfig, type HeadConfig } from 'vitepress'
 import llmstxt from 'vitepress-plugin-llms'
+import { benchmarkBars } from './benchmark-bars'
 
 const github = 'https://github.com/oxmark'
 const hostname = 'https://oxmark.org'
@@ -101,6 +102,7 @@ export default defineConfig({
 
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },
+    config: benchmarkBars,
   },
 
   themeConfig: {
