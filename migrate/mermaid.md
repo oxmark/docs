@@ -1,14 +1,15 @@
 ---
 title: "Migrate from Mermaid and mermaid-cli to oxmaid"
-description: "Render Mermaid diagrams to SVG on the server without a browser or mermaid-cli: oxmaid writes the same SVG as Mermaid 12.4, 30 to 73 times faster."
+description: "Render Mermaid diagrams to SVG on the server without a browser or mermaid-cli: oxmaid writes the same SVG as Mermaid 13, 3 to 8 times faster."
 ---
 
 # Migrate from Mermaid
 
-Mermaid draws diagrams in the browser: it needs a DOM to measure text. To get
-SVG on a server, projects usually run
+Up to version 12, Mermaid draws diagrams in the browser: it needs a DOM to
+measure text. To get SVG on a server, projects usually run
 [mermaid-cli](https://github.com/mermaid-js/mermaid-cli), which starts a
-headless Chromium. oxmaid writes the same SVG from Rust, with no browser.
+headless Chromium. Mermaid 13 also renders in Node.js. oxmaid writes the same
+SVG as Mermaid 13 from Rust, with no browser and no JavaScript.
 
 ## From the browser
 
@@ -50,17 +51,18 @@ cargo run --release --example render -- diagram.mmd > diagram.svg
 ## Configuration
 
 Configuration in the diagram source works as in Mermaid: YAML front matter
-(`config:`) and `%%{init}%%` directives. oxmaid follows Mermaid 12's defaults:
-the `neo` look, the `redux-color` theme and the ELK layout for flowcharts;
-`look: classic` gives the previous look.
+(`config:`) and `%%{init}%%` directives. oxmaid follows Mermaid 13's defaults:
+the `default` theme, with the Neo look, and the `layered` layout. Mermaid 13
+ignores `look`: `theme: classic` gives the default theme of Mermaid 12. For
+Mermaid 12's exact output, see [Mermaid 12](/rust/oxmaid#mermaid-12).
 
 | Mermaid | oxmaid |
 | --- | --- |
 | `mermaid.render(id, text)` | `oxmaid::render_with(text, &RenderOptions { id_prefix, .. })` |
-| `mermaid.parse(text)` | `oxmaid::parse(text)` |
+| `mermaid.parse(text)` | `oxmaid::parse_with(text, &RenderOptions)` |
 | `mermaid.detectType(text)` | `oxmaid::detect(text)` |
 | `maxTextSize` | `RenderOptions::max_text_size` |
-| `maxEdges` | `RenderOptions::max_edges` (applied to every graph-like diagram) |
+| `maxEdges` | `RenderOptions::max_edges` (a tenth of it, and 500 at least, for ELK and swimlane layouts) |
 | Front matter and `%%{init}%%` | The same |
 
 ## In Markdown
@@ -72,16 +74,15 @@ Comark's `Mermaid` component. In PHP, it is the default. See
 
 ## Differences
 
-oxmaid targets Mermaid **12.4.1**, including its `layered` and `grid` layouts. Every comparable case of Mermaid's own end-to-end corpus but
-one gives the same SVG byte for byte (some cases are random in Mermaid itself);
-see the [conformance table](/rust/oxmaid-conformance). Known differences:
+oxmaid targets Mermaid **13.0.0**, with the layouts and the hand-drawn look of
+`@mermaid-js/mermaid-max`. All 2,617 cases of its test corpus give the same SVG
+byte for byte; see [Conformance](/rust/oxmaid-conformance). Known differences:
 
-- icons depend on built-in assets and the fonts available to the SVG viewer;
-- `themeCSS` is ignored for sequence diagrams;
-- the hand-drawn look uses fixed rough.js control points instead of random
-  ones.
+- ZenUML diagrams are drawn as with Mermaid 12;
+- `c4-beta`, YAML diagrams and text output are not ported yet;
+- warnings are not reported.
 
 ## What you gain
 
-30 to 73 times faster than Mermaid in Chromium, before counting the browser
-start. See the [benchmarks](/guide/benchmarks#oxmaid-against-mermaid).
+3 to 8 times faster than Mermaid 13 in Node.js, and no browser to start. See the
+[benchmarks](/guide/benchmarks#oxmaid-against-mermaid).

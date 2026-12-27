@@ -14,7 +14,7 @@ that project's own test suite, and built for speed.
 | --- | --- | --- | --- |
 | [oxmark](/rust/oxmark) | [Comark](https://github.com/comarkdown/comark) | Markdown with components to HTML or a typed syntax tree | [`oxmark`](https://crates.io/crates/oxmark) |
 | [oxlight](/rust/oxlight) | [Shiki](https://shiki.style) | Syntax highlighting with TextMate grammars and VS Code themes | [`oxlight`](https://crates.io/crates/oxlight) |
-| [oxmaid](/rust/oxmaid) | [Mermaid](https://mermaid.js.org) 12.4 | Text-to-diagram rendering to SVG | [`oxmaid`](https://crates.io/crates/oxmaid) |
+| [oxmaid](/rust/oxmaid) | [Mermaid](https://mermaid.js.org) 13 | Text-to-diagram rendering to SVG | [`oxmaid`](https://crates.io/crates/oxmaid) |
 
 The three crates work alone or together: oxmark plugs in oxlight and oxmaid
 through two optional Cargo features, and renders code blocks and Mermaid fences
@@ -39,11 +39,11 @@ headless Chromium, next to it.
 Oxmark gives the same output from a native library:
 
 - **Same output.** oxmark follows Comark's syntax and HTML; oxlight writes the
-  same HTML as Shiki; oxmaid writes the same SVG as Mermaid in Chromium for most
-  of Mermaid's own end-to-end cases. A page rendered with Oxmark looks the same
+  same HTML as Shiki; oxmaid writes the same SVG as Mermaid 13 for all
+  2,617 of Mermaid's own test cases. A page rendered with Oxmark looks the same
   as one rendered with the originals, and styles written for them keep working.
 - **Faster.** 15 to 22 times faster than Comark, 5 to 13 times faster than
-  Shiki, 30 to 73 times faster than Mermaid in Chromium. See the
+  Shiki, 3 to 8 times faster than Mermaid 13. See the
   [benchmarks](/guide/benchmarks).
 - **Safe.** The HTML is sanitized by default, parsing is linear on hostile
   input, nesting is bounded, and the cores have no `unsafe` code.
