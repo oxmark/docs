@@ -33,6 +33,11 @@ the READMEs on `main` (or with local checkouts: `node
 scripts/check-readme-tables.mjs ..`), and the `README tables` workflow runs it
 on every pull request and every Monday.
 
+Benchmarks are written as plain Markdown tables. At build time,
+`.vitepress/benchmark-bars.ts` draws bars above every table of durations in
+`ms` and folds the table under them, so there is no second copy of the figures
+to update.
+
 ## License
 
 Apache-2.0

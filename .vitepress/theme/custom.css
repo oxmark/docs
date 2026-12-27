@@ -74,3 +74,94 @@
     height: 600px;
   }
 }
+
+/* Bars drawn from the benchmark tables by .vitepress/benchmark-bars.ts. */
+.benchmark-bars {
+  margin: 24px 0 16px;
+}
+
+.vp-doc .benchmark-bars .input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 20px 0 6px;
+  line-height: 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.benchmark-bars .speedup {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .benchmark-bars ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .benchmark-bars .bar {
+  display: grid;
+  grid-template-columns: 210px 1fr 64px;
+  align-items: center;
+  gap: 0 12px;
+  margin: 0;
+  padding: 3px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.benchmark-bars .label {
+  color: var(--vp-c-text-2);
+}
+
+.benchmark-bars .value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.benchmark-bars .own .label,
+.benchmark-bars .own .value {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.benchmark-bars .track {
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: var(--vp-c-bg-soft);
+}
+
+.benchmark-bars .fill {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: #64748b;
+  forced-color-adjust: none;
+}
+
+.benchmark-bars .own .fill {
+  background: var(--vp-c-brand-1);
+}
+
+.vp-doc .benchmark-bars .hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
+/* On phones, the label takes its own line above the bar. */
+@media (max-width: 639px) {
+  .vp-doc .benchmark-bars .bar {
+    grid-template-columns: 1fr 64px;
+  }
+
+  .benchmark-bars .label {
+    grid-column: 1 / -1;
+  }
+}
