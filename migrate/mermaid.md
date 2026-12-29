@@ -1,6 +1,6 @@
 ---
 title: "Migrate from Mermaid and mermaid-cli to oxmaid"
-description: "Render Mermaid diagrams to SVG on the server without a browser or mermaid-cli: oxmaid writes the same SVG as Mermaid 13, 3 to 8 times faster."
+description: "Render Mermaid diagrams to SVG on the server without a browser or mermaid-cli: oxmaid writes the same SVG, 3 to 8 times faster than Mermaid 13 and 30 to 73 times faster than Mermaid 12."
 ---
 
 # Migrate from Mermaid
@@ -84,5 +84,11 @@ byte for byte; see [Conformance](/rust/oxmaid-conformance). Known differences:
 
 ## What you gain
 
-3 to 8 times faster than Mermaid 13 in Node.js, and no browser to start. See the
-[benchmarks](/guide/benchmarks#oxmaid-against-mermaid).
+No browser to start, and faster renders, comparing each version with its own
+renderer in oxmaid:
+
+- **30 to 73 times faster than Mermaid 12** in Chromium, before counting the
+  browser start, with `RenderOptions::mermaid12()`;
+- **3 to 8 times faster than Mermaid 13** in Node.js, with the default options.
+
+See the [benchmarks](/guide/benchmarks#oxmaid-against-mermaid).

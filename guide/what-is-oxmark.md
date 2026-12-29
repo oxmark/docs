@@ -43,8 +43,9 @@ Oxmark gives the same output from a native library:
   2,617 of Mermaid's own test cases. A page rendered with Oxmark looks the same
   as one rendered with the originals, and styles written for them keep working.
 - **Faster.** 15 to 22 times faster than Comark, 5 to 13 times faster than
-  Shiki, 3 to 8 times faster than Mermaid 13. See the
-  [benchmarks](/guide/benchmarks).
+  Shiki. Diagrams draw 3 to 8 times faster than Mermaid 13 in Node.js and, with
+  oxmaid's Mermaid 12 renderer, 30 to 73 times faster than Mermaid 12 in
+  Chromium. See the [benchmarks](/guide/benchmarks).
 - **Safe.** The HTML is sanitized by default, parsing is linear on hostile
   input, nesting is bounded, and the cores have no `unsafe` code.
 - **Portable.** The three cores run in WebAssembly through the npm package; the
