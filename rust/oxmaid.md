@@ -6,8 +6,8 @@ description: "oxmaid is a Rust port of Mermaid 13 that renders flowcharts, seque
 # oxmaid
 
 oxmaid is a Rust port of [Mermaid](https://mermaid.js.org), the text-to-diagram
-library. It turns Mermaid source into SVG without a browser, a DOM or
-JavaScript, and renders like **Mermaid 13.0.0**, whose default theme draws
+library. It turns Mermaid source into SVG, or into [text](#text-output) for a
+terminal, without a browser, a DOM or JavaScript, and renders like **Mermaid 13.0.0**, whose default theme draws
 every diagram type in the Neo look. Mermaid 12.4.1 is [an option](#mermaid-12).
 
 ```sh
@@ -29,6 +29,8 @@ flowchart LR
 | --- | --- |
 | `oxmaid::render(src)` | The SVG, with the default options |
 | `oxmaid::render_with(src, &RenderOptions)` | The SVG, with your options |
+| `oxmaid::render_text(src)` | The diagram [drawn as text](#text-output) |
+| `oxmaid::render_text_with(src, &TextOptions, &RenderOptions)` | The text, with your options |
 | `oxmaid::parse_with(src, &RenderOptions)` | A `Diagram`, to render later with `to_svg` |
 | `oxmaid::parse(src)` | Mermaid 12's typed model, for tools that need it |
 | `oxmaid::detect(src)` | The diagram kind, from the header |
@@ -91,6 +93,45 @@ flowchart LR
 - `now`: the instant that Gantt charts take as today.
 
 Fonts, colors and spacing come from the diagram's own configuration.
+
+## Text output
+
+`oxmaid::render_text` draws a diagram with characters, like Mermaid 13's `ascii`
+format: for a terminal, a log, a code comment or a plain text README. Every
+diagram type has a text form.
+
+```rust
+let text = oxmaid::render_text(
+    "flowchart LR\n  A[Start] --> B{Ok?}\n  B -->|yes| C[End]",
+)?;
+```
+
+```text
+┌───────┐      ┌──◇──┐           ┌─────┐
+│ Start ├─────►◇ Ok? ├─── yes ──►│ End │
+└───────┘      └──◇──┘           └─────┘
+```
+
+`TextOptions` holds the options of Mermaid's `ascii` configuration. A field left
+at `None` follows the diagram's own configuration:
+
+- `charset`: `Unicode` by default, or `Ascii` for `+--+` boxes and `->` arrows;
+- `padding`: `Compact` by default, or `Roomy`;
+- `max_width`: the columns to fit. The drawing gets narrower where its type
+  allows it, and is never cropped.
+
+```rust
+use oxmaid::{RenderOptions, TextCharset, TextOptions};
+
+let options = TextOptions {
+    charset: Some(TextCharset::Ascii),
+    max_width: Some(80),
+    ..TextOptions::default()
+};
+let text = oxmaid::render_text_with(src, &options, &RenderOptions::default())?;
+```
+
+The text has no colors. The limits of `RenderOptions` apply to it too.
 
 ## Mermaid 12
 
