@@ -79,7 +79,7 @@ oxmaid targets Mermaid **13.0.0**, with the layouts and the hand-drawn look of
 byte for byte; see [Conformance](/rust/oxmaid-conformance). Known differences:
 
 - ZenUML diagrams are drawn as with Mermaid 12;
-- `c4-beta`, YAML diagrams and text output are not ported yet;
+- `c4-beta` and YAML diagrams are not ported yet;
 - warnings are not reported.
 
 ## What you gain
