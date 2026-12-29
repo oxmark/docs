@@ -98,7 +98,7 @@ Fonts, colors and spacing come from the diagram's own configuration.
 
 `oxmaid::render_text` draws a diagram with characters, like Mermaid 13's `ascii`
 format: for a terminal, a log, a code comment or a plain text README. Every
-diagram type has a text form, except ZenUML.
+diagram type has a text form.
 
 ```rust
 let text = oxmaid::render_text(
