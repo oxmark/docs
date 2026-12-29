@@ -75,11 +75,10 @@ Comark's `Mermaid` component. In PHP, it is the default. See
 ## Differences
 
 oxmaid targets Mermaid **13.0.0**, with the layouts and the hand-drawn look of
-`@mermaid-js/mermaid-max`. All 2,617 cases of its test corpus give the same SVG
+`@mermaid-js/mermaid-max`. All 8,379 cases of its test corpus give the same SVG
 byte for byte; see [Conformance](/rust/oxmaid-conformance). Known differences:
 
-- ZenUML diagrams are drawn as with Mermaid 12;
-- `c4-beta` and YAML diagrams are not ported yet;
+- the separate `layout-tala` plugin is not ported;
 - warnings are not reported.
 
 ## What you gain
