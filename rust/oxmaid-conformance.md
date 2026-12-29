@@ -1,15 +1,27 @@
 ---
-title: "oxmaid conformance with Mermaid 12.4"
-description: "How close oxmaid's SVG is to Mermaid 12.4.1, diagram type by diagram type, measured byte for byte on Mermaid's own end-to-end test corpus."
+title: "oxmaid conformance with Mermaid"
+description: "How close oxmaid's SVG is to Mermaid 13.0.0 and 12.4.1, diagram type by diagram type, measured byte for byte on Mermaid's own end-to-end test corpus."
 ---
 
 # Conformance with Mermaid
 
-oxmaid's goal is to write **the same SVG as Mermaid 12.4.1, byte for byte**. Each
-diagram type is checked against the SVGs that Mermaid 12.4.1 renders in Chromium
+oxmaid's goal is to write **the same SVG as Mermaid, byte for byte**.
+
+## Mermaid 13
+
+Mermaid 13.0.0, the default, renders its own end-to-end test corpus, the sources
+of its unit tests and generated ones in Node.js with `deterministic: true`, and
+oxmaid writes the same SVG on **all 8,379 cases**. They cover every diagram type.
+
+19,852 [formulas](/rust/oxmaid#formulas) are also checked on their own: oxmaid
+draws them with the same paths as MathJax 4.1.3.
+
+## Mermaid 12
+
+With [`RenderOptions::mermaid12()`](/rust/oxmaid#mermaid-12), each diagram type is checked against the SVGs that Mermaid 12.4.1 renders in Chromium
 for its own end-to-end test corpus: 2,467 diagram sources.
 
-## How cases are counted
+### How cases are counted
 
 - **Byte-identical**: oxmaid writes the same SVG as Mermaid, byte for byte.
 - **With seed**: Mermaid uses `Math.random` for this case (hand-drawn looks
@@ -19,7 +31,7 @@ for its own end-to-end test corpus: 2,467 diagram sources.
 - **Random in Mermaid**: the case stays random even with a seed (generated
   ids, today's date), so it cannot be compared.
 
-## Results
+### Results
 
 | Diagram | Cases | Byte-identical | With seed | Known gaps | Random in Mermaid |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -67,7 +79,7 @@ This table is generated from the fixture statuses by oxmaid's
 stale. The [README](https://github.com/oxmark/oxmaid#conformance) always has
 the current figures.
 
-## Known differences
+### Known differences
 
 - One case of the corpus, an XY chart, still differs from Mermaid.
 - Icons depend on built-in assets and on the fonts available to the SVG viewer.

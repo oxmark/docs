@@ -1,14 +1,14 @@
 ---
 title: "oxmaid: Mermaid diagrams to SVG in Rust"
-description: "oxmaid is a Rust port of Mermaid 12.4 that renders flowcharts, sequence, class, state, ER, Gantt and 30 other diagram types to SVG without a browser."
+description: "oxmaid is a Rust port of Mermaid 13 that renders flowcharts, sequence, class, state, ER, Gantt and 30 other diagram types to SVG without a browser."
 ---
 
 # oxmaid
 
 oxmaid is a Rust port of [Mermaid](https://mermaid.js.org), the text-to-diagram
-library. It turns Mermaid source into SVG without a browser, a DOM or
-JavaScript, and targets **Mermaid 12.4.1** and its default appearance: the
-`neo` look and the `redux-color` theme.
+library. It turns Mermaid source into SVG, or into [text](#text-output) for a
+terminal, without a browser, a DOM or JavaScript, and renders like **Mermaid 13.0.0**, whose default theme draws
+every diagram type in the Neo look. Mermaid 12.4.1 is [an option](#mermaid-12).
 
 ```sh
 cargo add oxmaid
@@ -29,29 +29,46 @@ flowchart LR
 | --- | --- |
 | `oxmaid::render(src)` | The SVG, with the default options |
 | `oxmaid::render_with(src, &RenderOptions)` | The SVG, with your options |
-| `oxmaid::parse(src)`, `oxmaid::parse_with(src, &RenderOptions)` | A typed `Diagram`, for tools that need the model |
+| `oxmaid::render_text(src)` | The diagram [drawn as text](#text-output) |
+| `oxmaid::render_text_with(src, &TextOptions, &RenderOptions)` | The text, with your options |
+| `oxmaid::parse_with(src, &RenderOptions)` | A `Diagram`, to render later with `to_svg` |
+| `oxmaid::parse(src)` | Mermaid 12's typed model, for tools that need it |
 | `oxmaid::detect(src)` | The diagram kind, from the header |
 
 Errors carry a kind, a line and a column (`Error::kind()`, `line()`,
 `column()`, `message()`).
 
 Diagram configuration works as in Mermaid: YAML front matter and
-`%%{init}%%` directives. For example, the previous look:
+`%%{init}%%` directives. For example, Mermaid 12's default theme:
 
 ```
 ---
 config:
-  look: classic
+  theme: classic
 ---
 flowchart LR
   A --> B
 ```
 
+Mermaid 13 has no `look` setting, and ignores the one of Mermaid 12: the theme
+carries the look.
+
+| Theme | Look |
+| --- | --- |
+| `default`, `dark` | Neo shapes, indigo nodes and a color palette |
+| `redux`, `redux-dark`, `redux-color`, `redux-dark-color` | Neo shapes, monochrome or in color |
+| `neo`, `neo-dark` | Neo shapes, gradient outlines |
+| `classic`, `classic-dark` | Mermaid 12's `default` and `dark` themes |
+| `neutral`, `forest`, `base` | Classic shapes |
+| `auto` | `default`, or `dark` when the page prefers a dark color scheme, in one SVG |
+
+`handDrawn: true` draws any of them by hand.
+
 ## Layouts
 
-Like Mermaid 12.4, oxmaid lays out diagrams with ELK Layered by default for
-flowcharts, and supports the two layouts that Mermaid 12.4 added, picked with
-`layout` in the diagram's configuration:
+Graph diagrams use Mermaid 13's `layered` engine. Others are picked with
+`layout` in the diagram's configuration: `elk`, `grid`, `swimlane` and
+`tidy-tree`, for example:
 
 ```
 ---
@@ -62,62 +79,129 @@ flowchart LR
   A --> B --> C
 ```
 
-| Layout | Diagrams |
-| --- | --- |
-| `layered` | Flowcharts, class, state and requirement diagrams |
-| `grid` | Flowcharts (rows, columns and alignment on nodes and subgraphs), agentflow and ER diagrams |
+## Formulas
 
-Both are ported from Mermaid 12.4.1 and checked number for number against it:
-the `layered` engine on the 347 layout calls of Mermaid's end-to-end corpus and
-5,000 random graphs, and the `grid` edge router by replaying the routing calls
-recorded from Mermaid's grid corpus.
+A label can hold TeX between `$$`, in every diagram type:
+
+```
+flowchart LR
+  A["Mass $$m$$"] --> B["$$E = mc^2$$"]
+```
+
+oxmaid draws it as Mermaid 13's math plugin does, with the layout and the TeX
+font of MathJax 4.1.3. The result is SVG paths, which need no font or script. A
+formula that MathJax does not read stays as it is written, and so does one that
+goes past oxmaid's limits, such as 60 nested groups.
+
+Formulas are behind the `math` Cargo feature, on by default. With
+`default-features = false`, ask for it; its font takes about 440 kB:
+
+```toml
+[dependencies]
+oxmaid = { version = "0.9", default-features = false, features = ["math"] }
+```
+
+The Mermaid 12 renderer and the text output leave the TeX as text.
+
+## Embedded diagrams
+
+A flowchart or a state diagram can hold a diagram of any type:
+
+```
+flowchart LR
+  A --> chart
+  mermaid chart["Sales"] {
+    pie
+      "Online": 60
+      "Shops": 40
+  }
+```
+
+`chart@{ view: collapsed }` folds it.
 
 ## Options
 
 `RenderOptions` holds:
 
 - `id_prefix`: set it when several diagrams share one HTML page, so that their
-  ids and scoped styles do not collide;
-- `max_text_size` (50,000 UTF-16 units, without front matter and comments) and
-  `max_edges` (500): like Mermaid, rendering refuses larger input with
-  `ErrorKind::LimitExceeded`. oxmaid applies the edge limit to every graph-like
-  diagram, not only flowcharts, so untrusted input cannot make layout run for
-  minutes. After 0.7.0, it also counts what costs its layout as much as an edge:
-  each mindmap node, each Sankey link, each architecture node and each pair of
-  Venn sets (32 sets at most). Swimlane links count once, as in Mermaid, but 500
-  dense ones take most of a minute: lower `max_edges` before rendering untrusted
-  swimlanes. Raise the limits for trusted input;
-- font, spacing, padding and color overrides, which apply to classic
-  flowcharts.
+  ids do not collide;
+- `max_text_size` (50,000 UTF-16 units) and `max_edges` (5,000): like Mermaid,
+  rendering refuses larger input with `ErrorKind::LimitExceeded`. Where an edge
+  costs far more to lay out, oxmaid accepts 500 of them, or a tenth of
+  `max_edges` when that is more: the links of ELK and swimlane layouts, and the
+  pairs of sets of Venn diagrams (32 sets). So untrusted input cannot make
+  layout run for minutes. Raise the limits for trusted input;
+- `now`: the instant that Gantt charts take as today.
 
-## Mermaid 13
+Fonts, colors and spacing come from the diagram's own configuration.
 
-Mermaid 13 is a rewrite whose SVG differs from Mermaid 12's for every diagram
-type. oxmaid renders like Mermaid 12.4.1 by default, and like Mermaid 13.0.0
-when you ask for it (oxmaid 0.7 and later):
+## Text output
+
+`oxmaid::render_text` draws a diagram with characters, like Mermaid 13's `ascii`
+format: for a terminal, a log, a code comment or a plain text README. Every
+diagram type has a text form.
 
 ```rust
-let options = oxmaid::RenderOptions::mermaid13();
+let text = oxmaid::render_text(
+    "flowchart LR\n  A[Start] --> B{Ok?}\n  B -->|yes| C[End]",
+)?;
+```
+
+```text
+┌───────┐      ┌──◇──┐           ┌─────┐
+│ Start ├─────►◇ Ok? ├─── yes ──►│ End │
+└───────┘      └──◇──┘           └─────┘
+```
+
+`TextOptions` holds the options of Mermaid's `ascii` configuration. A field left
+at `None` follows the diagram's own configuration:
+
+- `charset`: `Unicode` by default, or `Ascii` for `+--+` boxes and `->` arrows;
+- `padding`: `Compact` by default, or `Roomy`;
+- `max_width`: the columns to fit. The drawing gets narrower where its type
+  allows it, and is never cropped.
+
+```rust
+use oxmaid::{RenderOptions, TextCharset, TextOptions};
+
+let options = TextOptions {
+    charset: Some(TextCharset::Ascii),
+    max_width: Some(80),
+    ..TextOptions::default()
+};
+let text = oxmaid::render_text_with(src, &options, &RenderOptions::default())?;
+```
+
+The text has no colors. The limits of `RenderOptions` apply to it too.
+
+## Mermaid 12
+
+Mermaid 13 is a rewrite whose SVG differs from Mermaid 12's for every diagram
+type. oxmaid 0.8 made it the default. Ask for Mermaid 12.4.1's output with:
+
+```rust
+let options = oxmaid::RenderOptions::mermaid12();
 let svg = oxmaid::render_with("pie\n\"a\": 1", &options)?;
 ```
 
-With these options, only `id_prefix`, the limits and `now` (the instant that
-Gantt charts take as today) apply. Fonts and colors come from the diagram's own
-configuration. The edge limit is 5,000, as in Mermaid 13; after 0.7.0,
-a pair of Venn sets counts as ten edges.
+Its edge limit is 500, on every graph-like diagram, and counts mindmap nodes,
+Sankey links, architecture nodes and pairs of Venn sets. 500 dense swimlane
+links take most of a minute: lower `max_edges` before rendering untrusted
+swimlanes. The font, spacing, padding and `theme` fields of `RenderOptions`
+apply to its classic flowcharts (`look: classic`) only.
 
-The renderer is behind the `mermaid13` Cargo feature, on by default. It adds
-several megabytes to a binary, so leave it out where size matters, such as in
-WebAssembly:
+This renderer and `oxmaid::parse` are behind the `mermaid12` Cargo feature, on
+by default. Leave it out where size matters, such as in WebAssembly: it takes
+several megabytes.
 
 ```toml
 [dependencies]
-oxmaid = { version = "0.7", default-features = false }
+oxmaid = { version = "0.9", default-features = false, features = ["math"] }
 ```
 
 oxmark does not build it unless you enable
-[its own `mermaid13` feature](/rust/highlighting-and-mermaid#mermaid-diagrams).
-The PHP extension and the npm package render Mermaid 12 only.
+[its own `mermaid12` feature](/rust/highlighting-and-mermaid#mermaid-diagrams).
+The PHP extension and the npm package render like Mermaid 13 only.
 
 ## Supported diagrams
 
@@ -126,13 +210,14 @@ The PHP extension and the npm package render Mermaid 12 only.
 | Flowchart and swimlane | `flowchart`, `graph`, `flowchart-elk`, `swimlane-beta` |
 | Sequence and ZenUML | `sequenceDiagram`, `zenuml` |
 | Class, state, ER, requirement and use case | `classDiagram`, `stateDiagram`, `stateDiagram-v2`, `erDiagram`, `requirementDiagram`, `usecase-beta` |
-| Architecture and C4 | `architecture-beta`, `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` |
+| Architecture and C4 | `architecture-beta`, `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`, `c4-beta` (Mermaid 13 only) |
 | Agentflow, block, Git and mind map | `agentflow-beta`, `block`, `block-beta`, `gitGraph`, `mindmap` |
 | Gantt, journey, kanban, timeline and event modeling | `gantt`, `journey`, `kanban`, `timeline`, `eventmodeling` |
 | Pie, packet, quadrant, radar and XY | `pie`, `packet`, `packet-beta`, `quadrantChart`, `radar-beta`, `xychart`, `xychart-beta` |
 | Sankey, treemap, tree view and Venn | `sankey`, `sankey-beta`, `treemap`, `treemap-beta`, `treeView-beta`, `venn-beta` |
 | Cynefin, Ishikawa and Wardley map | `cynefin-beta`, `ishikawa`, `ishikawa-beta`, `wardley-beta` |
 | Railroad grammars | `railroad-beta`, `railroad-ebnf-beta`, `railroad-abnf-beta`, `railroad-peg-beta` |
+| JSON and YAML data (Mermaid 13 only) | `json`, `json-beta`, `yaml`, `yaml-beta` |
 | Version display | `info` |
 
 How close each type is to Mermaid's output is measured on Mermaid's own test
@@ -140,20 +225,16 @@ corpus: see [Conformance with Mermaid](/rust/oxmaid-conformance).
 
 ## How it works
 
-- **Parsing.** Flowcharts use a hand-written parser that follows Mermaid's
-  grammar and reports precise positions. Sequence and class diagrams port
-  Mermaid's Jison lexer rule by rule, and class diagrams run Mermaid's own
-  compiled parse tables.
-- **Layout.** Mermaid 12 lays out flowcharts with ELK. oxmaid ports ELK Layered
-  phase by phase from ELK Java (cycle breaking, layering, crossing
-  minimization, Brandes-Köpf placement, orthogonal routing, compound graphs),
-  checked step by step against ELK's output, and ports dagre for the diagrams
-  that use it.
-- **Text.** Mermaid measures text in the browser. oxmaid ships the metrics of
-  the fonts Mermaid ends up measuring with (Arial, Times New Roman), kerning and
-  ink bounds included.
-- **SVG.** The renderers write the same SVG structure as Mermaid: the same
-  `foreignObject` labels, ids, classes and stylesheets.
+- **Port.** Mermaid 13 is written without a browser: a core and one package per
+  diagram type. oxmaid ports it with the same split, file by file, from the
+  parsers to the SVG writer.
+- **Layout.** The `layered`, `swimlane`, `grid`, `tidy-tree`, `tree` and
+  `compass` engines are ports of Mermaid's, and `elk` runs a port of ELK
+  Layered, checked step by step against ELK Java's output.
+- **Text.** Mermaid 13 measures text with its own font tables, and so does
+  oxmaid: the output does not depend on the machine.
+- **SVG.** Labels are SVG text, and colors read `--mermaid-*` CSS variables with
+  a fallback, so a page can restyle a diagram without drawing it again.
 
 ## Safe to inline
 

@@ -1,6 +1,6 @@
 ---
 title: "Benchmarks: Oxmark vs Comark, Shiki, Mermaid and league/commonmark"
-description: "Oxmark renders Markdown 15 to 22 times faster than Comark, highlights code 5 to 13 times faster than Shiki, and draws diagrams 30 to 73 times faster than Mermaid."
+description: "Oxmark renders Markdown 15 to 22 times faster than Comark, highlights code 5 to 13 times faster than Shiki, and draws diagrams 30 to 73 times faster than Mermaid 12 and 3 to 8 times faster than Mermaid 13."
 ---
 
 # Benchmarks
@@ -54,8 +54,35 @@ Rust with one theme, 2.9 times with two themes and 1.6 times on JSON.
 
 ## oxmaid against Mermaid
 
-oxmaid `main` (after 0.4.0) against Mermaid 12.4.1 in Chromium, best of 20
-renders after 3 warm-up renders, two alternated sessions averaged,
+oxmaid has a renderer for each major version of Mermaid, and each is measured
+against the version it reproduces:
+
+- the Mermaid 13 renderer, the default, is **3 to 8 times faster** than Mermaid
+  13 in Node.js;
+- the Mermaid 12 renderer, `RenderOptions::mermaid12()`, is **30 to 73 times
+  faster** than Mermaid 12 in Chromium.
+
+The gap is smaller with Mermaid 13 because Mermaid itself became much faster,
+and no longer needs a browser.
+
+### Mermaid 13
+
+oxmaid's default renderer against Mermaid 13.0.0 in Node.js, both warm,
+2026-12-20:
+
+| Workload | oxmaid (Mermaid 13) | Mermaid 13.0.0 in Node | Speedup |
+| --- | ---: | ---: | ---: |
+| 2,617 test diagrams | 458 ms | 3,500 ms | **7.6×** |
+| 739 of them that set no config | 59.8 ms | 365 ms | **6.1×** |
+| Flowchart, 240 nodes and 6 subgraphs | 7.07 ms | 19.9 ms | **2.8×** |
+| Sequence diagram, 300 messages | 1.76 ms | 6.91 ms | **3.9×** |
+| Class diagram, 60 classes | 0.97 ms | 4.53 ms | **4.7×** |
+| Gantt chart, 120 tasks | 0.42 ms | 2.17 ms | **5.2×** |
+
+### Mermaid 12
+
+oxmaid's Mermaid 12 renderer (`main` after 0.4.0) against Mermaid 12.4.1 in
+Chromium, which it needs to run: best of 20 renders after 3 warm-up renders, two alternated sessions averaged,
 2026-12-12. The Mermaid column does not count the browser start that a tool
 such as mermaid-cli adds on top.
 
