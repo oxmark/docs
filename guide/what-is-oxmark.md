@@ -40,7 +40,7 @@ Oxmark gives the same output from a native library:
 
 - **Same output.** oxmark follows Comark's syntax and HTML; oxlight writes the
   same HTML as Shiki; oxmaid writes the same SVG as Mermaid 13 for all
-  2,617 of Mermaid's own test cases. A page rendered with Oxmark looks the same
+  8,379 of its test diagrams. A page rendered with Oxmark looks the same
   as one rendered with the originals, and styles written for them keep working.
 - **Faster.** 15 to 22 times faster than Comark, 5 to 13 times faster than
   Shiki. Diagrams draw 3 to 8 times faster than Mermaid 13 in Node.js and, with
