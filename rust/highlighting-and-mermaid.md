@@ -128,6 +128,14 @@ oxmark = { version = "0.9", features = ["highlight", "mermaid12"] }
 `mermaid12` includes `mermaid` and adds several megabytes to a binary. See
 [Mermaid 12](/rust/oxmaid#mermaid-12).
 
+A formula in a label (`$$x^2$$`) stays as text, unless your crate enables
+oxmaid's `math` feature:
+
+```toml
+[dependencies]
+oxmaid = { version = "0.9", default-features = false, features = ["math"] }
+```
+
 The SVG is safe to inline: oxmaid escapes text and attributes, keeps only plain
 inline tags (`<b>`, `<em>`...) in labels, turns `javascript:` links into
 `about:blank`, and drops unsafe style values. The props of the fence go through
