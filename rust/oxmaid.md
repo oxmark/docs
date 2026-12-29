@@ -60,6 +60,7 @@ carries the look.
 | `neo`, `neo-dark` | Neo shapes, gradient outlines |
 | `classic`, `classic-dark` | Mermaid 12's `default` and `dark` themes |
 | `neutral`, `forest`, `base` | Classic shapes |
+| `auto` | `default`, or `dark` when the page prefers a dark color scheme, in one SVG |
 
 `handDrawn: true` draws any of them by hand.
 
@@ -77,6 +78,46 @@ config:
 flowchart LR
   A --> B --> C
 ```
+
+## Formulas
+
+A label can hold TeX between `$$`, in every diagram type:
+
+```
+flowchart LR
+  A["Mass $$m$$"] --> B["$$E = mc^2$$"]
+```
+
+oxmaid draws it as Mermaid 13's math plugin does, with the layout and the TeX
+font of MathJax 4.1.3. The result is SVG paths, which need no font or script. A
+formula that MathJax does not read stays as it is written, and so does one that
+goes past oxmaid's limits, such as 60 nested groups.
+
+Formulas are behind the `math` Cargo feature, on by default. With
+`default-features = false`, ask for it; its font takes about 440 kB:
+
+```toml
+[dependencies]
+oxmaid = { version = "0.9", default-features = false, features = ["math"] }
+```
+
+The Mermaid 12 renderer and the text output leave the TeX as text.
+
+## Embedded diagrams
+
+A flowchart or a state diagram can hold a diagram of any type:
+
+```
+flowchart LR
+  A --> chart
+  mermaid chart["Sales"] {
+    pie
+      "Online": 60
+      "Shops": 40
+  }
+```
+
+`chart@{ view: collapsed }` folds it.
 
 ## Options
 
@@ -155,7 +196,7 @@ several megabytes.
 
 ```toml
 [dependencies]
-oxmaid = { version = "0.8", default-features = false }
+oxmaid = { version = "0.9", default-features = false, features = ["math"] }
 ```
 
 oxmark does not build it unless you enable
@@ -169,18 +210,15 @@ The PHP extension and the npm package render like Mermaid 13 only.
 | Flowchart and swimlane | `flowchart`, `graph`, `flowchart-elk`, `swimlane-beta` |
 | Sequence and ZenUML | `sequenceDiagram`, `zenuml` |
 | Class, state, ER, requirement and use case | `classDiagram`, `stateDiagram`, `stateDiagram-v2`, `erDiagram`, `requirementDiagram`, `usecase-beta` |
-| Architecture and C4 | `architecture-beta`, `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment` |
+| Architecture and C4 | `architecture-beta`, `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`, `c4-beta` (Mermaid 13 only) |
 | Agentflow, block, Git and mind map | `agentflow-beta`, `block`, `block-beta`, `gitGraph`, `mindmap` |
 | Gantt, journey, kanban, timeline and event modeling | `gantt`, `journey`, `kanban`, `timeline`, `eventmodeling` |
 | Pie, packet, quadrant, radar and XY | `pie`, `packet`, `packet-beta`, `quadrantChart`, `radar-beta`, `xychart`, `xychart-beta` |
 | Sankey, treemap, tree view and Venn | `sankey`, `sankey-beta`, `treemap`, `treemap-beta`, `treeView-beta`, `venn-beta` |
 | Cynefin, Ishikawa and Wardley map | `cynefin-beta`, `ishikawa`, `ishikawa-beta`, `wardley-beta` |
 | Railroad grammars | `railroad-beta`, `railroad-ebnf-beta`, `railroad-abnf-beta`, `railroad-peg-beta` |
-| JSON (Mermaid 13 only) | `json`, `json-beta` |
+| JSON and YAML data (Mermaid 13 only) | `json`, `json-beta`, `yaml`, `yaml-beta` |
 | Version display | `info` |
-
-ZenUML diagrams have no Mermaid 13 renderer yet: they are drawn as with
-Mermaid 12.
 
 How close each type is to Mermaid's output is measured on Mermaid's own test
 corpus: see [Conformance with Mermaid](/rust/oxmaid-conformance).

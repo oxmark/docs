@@ -9,10 +9,12 @@ oxmaid's goal is to write **the same SVG as Mermaid, byte for byte**.
 
 ## Mermaid 13
 
-Mermaid 13.0.0, the default, renders its own end-to-end test corpus in Node.js
-with `deterministic: true`, and oxmaid writes the same SVG on **all 2,617
-cases**. They cover every diagram type but ZenUML, which is still drawn as with
-Mermaid 12.
+Mermaid 13.0.0, the default, renders its own end-to-end test corpus, the sources
+of its unit tests and generated ones in Node.js with `deterministic: true`, and
+oxmaid writes the same SVG on **all 8,379 cases**. They cover every diagram type.
+
+19,852 [formulas](/rust/oxmaid#formulas) are also checked on their own: oxmaid
+draws them with the same paths as MathJax 4.1.3.
 
 ## Mermaid 12
 
