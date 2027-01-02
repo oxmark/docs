@@ -162,6 +162,10 @@ and starts again, which bounds its memory; the same limit applies to your own
 blocks. The grammars keep their upstream licenses, listed in the extension's
 `assets/grammars/shiki-grammars.bin.NOTICE`.
 
+Since 0.7.0, diagrams are drawn like Mermaid 13, whose default theme has the Neo
+look. Set [another theme](/rust/oxmaid#render-a-diagram) in the diagram, for
+example `theme: classic` for the default theme of Mermaid 12.
+
 Mermaid SVG ids are derived from the Markdown, so the same document always
 renders the same HTML. Pass `id_prefix` when the same document appears twice on
 a page.

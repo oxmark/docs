@@ -56,7 +56,8 @@ $page->headings;             // list<Oxmark\Heading>, for a table of contents
 
 Code blocks are highlighted with the grammars embedded in the extension (about
 250 languages) and the GitHub light and dark themes, and Mermaid fences become
-inline SVG. Rendering the same Markdown always gives the same HTML.
+inline SVG, drawn like Mermaid 13 in the Neo look (Mermaid 12 before extension
+0.7). Rendering the same Markdown always gives the same HTML.
 
 ### Build a table of contents
 
