@@ -86,6 +86,10 @@ Only turn off `sanitize`, or turn on `dangerousUrls` or `rawHtml: "allow"`, for
 trusted Markdown. See [Security](/rust/security).
 :::
 
+Since 0.5.0, diagrams are drawn like Mermaid 13, whose default theme has the Neo
+look. Set [another theme](/rust/oxmaid#render-a-diagram) in the diagram, for
+example `theme: classic` for the default theme of Mermaid 12.
+
 Mermaid SVG ids are derived from the Markdown, so the same document always
 renders the same HTML. Pass `idPrefix` when the same document appears twice on
 a page.
